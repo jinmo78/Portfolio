@@ -1,4 +1,3 @@
-import profileImage from '../assets/profile-avatar.webp'
 import lumiHome from '../assets/shots/lumi-home.webp'
 import lumiScene from '../assets/shots/lumi-scene.webp'
 import scrapFolders from '../assets/shots/scrap-folders.webp'
@@ -11,70 +10,69 @@ const appPage = `${appCatalog}/apps`
 
 export const site = {
   name: 'JOHN.K',
-  positioning: 'Independent AI & Product Studio',
+  positioning: 'Maintenance & Development',
   email: 'ilovejs97@gmail.com',
-  intro: [
-    '웹 서비스를 개발하고 서버를 운영한 지 22년이 됐습니다.',
-    '지금은 모바일 앱과 AI 업무 도구도 만듭니다.',
-    '첫 상담부터 출시 후 관리까지 제가 직접 맡습니다.',
-  ],
-  profileImage,
+  // 줄이 바뀌는 단위로 나눕니다. 마지막 줄이 포인트 색으로 표시됩니다.
+  headline: ['담당자가 없는 서비스,', '맡아서 관리합니다.'],
+  intro: ['코드와 서버를 넘겨받아 수정과 장애 대응을 합니다.', '새로운 개발도 의뢰하실 수 있습니다.'],
 }
 
 export const navItems = [
   { id: 'services', label: '서비스' },
   { id: 'work', label: '작업' },
-  { id: 'about', label: '소개' },
   { id: 'contact', label: '문의하기' },
 ]
 
-export const experience = [
-  { icon: 'history', title: '22년 개발 경력', detail: '2004년부터 웹·기업 시스템 구축' },
-  { icon: 'spark', title: 'AI & Automation', detail: 'AI Agent · RAG · 업무 자동화' },
-  { icon: 'mobile', title: 'iOS & Android', detail: 'Flutter 앱 개발과 스토어 출시' },
-  { icon: 'server', title: 'Backend & Infra', detail: 'PHP · DB · Linux 서버 운영' },
-]
-
+// 앞의 두 개는 한 줄에 두 칸, 뒤의 세 개는 세 칸으로 놓입니다. 그림은 ServiceVisual.jsx에서 id로 연결합니다.
 export const services = [
   {
-    id: 'backend',
+    id: 'maintenance',
     icon: 'server',
-    title: '웹 서비스 유지보수',
-    description: '기존 개발자가 떠난 뒤에도 서비스를 계속 운영할 수 있도록 코드와 서버를 인수합니다. 장애가 잦거나 느린 부분부터 원인을 찾아 고칩니다.',
-    scope: ['웹 서비스 유지보수와 장애 대응', 'ASP·PHP 레거시 정비와 이전', 'DB·서버 성능 개선', 'Linux·Windows 서버 운영'],
-    tech: 'PHP, Node.js, MariaDB, MS-SQL, Oracle',
-    related: '기업·미디어 서비스 구축',
-    project: 'enterprise',
+    title: '유지보수·운영',
+    description: '다른 곳에서 만든 서비스도 맡습니다. 코드와 서버를 넘겨받아 수정 요청과 장애를 처리하고, 느린 부분을 고칩니다.',
+    scope: ['담당자가 떠난 서비스 인수', '기능 수정과 장애 대응', 'DB·서버 속도 개선', '서버 관리와 이전', '오래된 시스템 개편', 'AI로 만든 서비스의 배포·오류 해결'],
     inquiry: 'monthly',
     action: '유지보수 상담',
   },
   {
-    id: 'agent',
-    icon: 'spark',
-    title: 'AI Agent·업무 자동화',
-    description: '직원이 매번 규정을 찾아 답하거나 영수증을 보고 금액을 입력하는 일을 줄입니다. 사내 문서 검색과 데이터 추출 기능을 지금 쓰는 업무 도구에 연결합니다.',
-    scope: ['사내 문서 검색(RAG)', '대화형 AI 에이전트 개발', '반복 업무 자동화', '기존 업무 도구와 API 연동'],
-    tech: 'Python, FastAPI, LangGraph, OpenAI, n8n',
-    related: 'PDF OCR 웹앱',
-    project: 'pdf-ocr',
+    id: 'system',
+    icon: 'layers',
+    title: '웹·업무 시스템 개발',
+    description: '회원, 주문, 재고, 정산처럼 회사 업무에 맞춘 시스템을 만듭니다. 데이터베이스와 서버까지 함께 구축합니다.',
+    scope: ['관리자·업무 시스템', '쇼핑몰·예약·회원 서비스', '재고·주문·거래처 관리', 'DB 설계와 외부 API 연동'],
     inquiry: 'project',
-    action: 'AI 자동화 견적',
+    action: '시스템 개발 견적',
   },
   {
     id: 'app',
     icon: 'mobile',
-    title: '웹·모바일 앱 개발과 출시',
-    description: '아이디어나 시제품을 보고 첫 출시에 꼭 필요한 기능을 함께 정합니다. 화면을 설계하고 로그인과 데이터 저장 기능을 붙여 웹에 배포하거나 앱스토어에 등록합니다.',
-    scope: ['Flutter 기반 iOS·Android 앱 개발', '웹 서비스 기획과 개발', 'API·백엔드 구축과 소셜 로그인', '스토어 등록과 심사 대응'],
-    tech: 'Flutter, Next.js, Firebase, Supabase',
-    related: '루미',
-    project: 'lumi',
+    title: '모바일 앱 개발',
+    description: 'iOS와 Android 앱을 한 번에 개발합니다. 화면 설계부터 앱스토어 등록까지 해 드립니다.',
+    scope: ['iOS·Android 앱', '로그인·알림·결제 연동', '앱 서버와 관리자 화면', '스토어 등록과 심사 대응'],
     inquiry: 'project',
-    action: '앱·웹 개발 견적',
+    action: '앱 개발 견적',
     shots: [
       { src: insquareLogin, alt: 'INSQUARE의 소셜 로그인 화면' },
       { src: scrapOcr, alt: '나의 스크랩의 메모 등록 화면' },
     ],
+  },
+  {
+    id: 'agent',
+    icon: 'spark',
+    title: 'AI 개발·업무 자동화',
+    description: '사내 문서를 찾아 답하는 AI, 영수증을 읽어 입력하는 자동화처럼 반복 업무를 줄이는 기능을 만듭니다. 지금 쓰시는 시스템에도 붙일 수 있습니다.',
+    scope: ['AI 챗봇·에이전트', '사내 문서 검색(RAG)', '문서·영수증 인식(OCR)', '엑셀·보고서 자동화'],
+    inquiry: 'project',
+    action: 'AI 개발 견적',
+  },
+  {
+    id: 'homepage',
+    icon: 'browser',
+    title: '홈페이지 제작',
+    description: '회사 소개, 매장 안내, 행사 페이지를 만듭니다. 디자인부터 도메인 연결까지 해 드립니다.',
+    scope: ['회사·매장 홈페이지', '랜딩·이벤트 페이지', '기존 홈페이지 리뉴얼', '도메인·호스팅 연결'],
+    inquiry: 'project',
+    action: '홈페이지 견적',
   },
 ]
 
@@ -191,34 +189,6 @@ export const archive = [
   },
 ]
 
-export const about = {
-  title: '2004년부터 웹을 만들어 왔습니다.',
-  body: '쇼핑몰과 교육 사이트로 시작해 대기업 홈페이지와 미디어 플랫폼을 만들었습니다. 직접 서버와 데이터베이스를 운영하며 배운 점을 지금의 AI 서비스와 앱 개발에도 적용합니다. 출시한 뒤에 누가, 어떻게 관리할지까지 설계할 때 함께 생각합니다.',
-  career: [
-    {
-      period: '2020–2026',
-      company: 'DEJAY',
-      role: '개발팀 수석연구원',
-      summary: '웹 서비스 개발과 운영, Windows·Linux 서버와 데이터베이스 관리',
-    },
-    {
-      period: '2014–2018',
-      company: '더이엔엠',
-      role: '웹팀 연구원',
-      summary: '팝콘티비 리뉴얼과 운영, 셀럽티비 신규 런칭',
-    },
-    {
-      period: '2011–2014',
-      company: '애드캡슐소프트',
-      role: '개발팀 선임연구원',
-      summary: 'KT 올레비즈, S-OIL, 세븐일레븐 등 기업 사이트 개발과 운영',
-    },
-  ],
-  others:
-    '이 밖에 내일투어, 기가월드, 드림교육, 워킹홀리데이협회, 비바빅스, 오티에이치이에서 일했고, 2007년에는 프리랜서로 쇼핑몰과 기업 사이트를 만들었습니다.',
-  education: '스파르타클럽 AI 서비스 엔지니어링 트랙 9기, 데이터 분석 파이썬 종합반 수료(2026)',
-}
-
 export const contact = {
   title: '어떤 일로 찾으셨나요?',
   description: '해당하는 항목을 고르고 간단히 적어 주세요. 기획서는 없어도 됩니다.',
@@ -228,21 +198,21 @@ export const contact = {
 export const inquiryTypes = [
   {
     id: 'monthly',
-    cta: '운영·유지보수 상담',
+    cta: '유지보수 상담',
     ctaStyle: 'primary',
-    title: '월간 관리',
+    title: '유지보수·운영',
     summary: '운영 중인 서비스를 맡기고 싶을 때',
     situations: [
       '담당자가 없거나 퇴사해서 불안해요.',
       '자잘한 수정이나 장애가 매달 생겨요.',
-      '오래된 PHP·DB·서버를 관리해 줄 사람이 필요해요.',
+      '오래된 시스템을 관리해 줄 사람이 필요해요.',
     ],
     fields: [
       {
         name: 'environment',
         type: 'checks',
         label: '운영 중인 환경',
-        options: ['PHP·웹사이트', '모바일 앱', 'DB·리눅스 서버', 'AI 자동화·API 연동', '잘 모름'],
+        options: ['홈페이지', '웹·업무 시스템', '모바일 앱', '서버·데이터베이스', 'AI·업무 자동화', '잘 모름'],
       },
       {
         name: 'budget',
@@ -260,12 +230,12 @@ export const inquiryTypes = [
   },
   {
     id: 'project',
-    cta: '앱 출시·AI 자동화 프로젝트 견적',
+    cta: '프로젝트 의뢰하기',
     ctaStyle: 'secondary',
-    title: '건별 프로젝트',
-    summary: '만들 것이 정해져 있을 때',
+    title: '프로젝트 의뢰',
+    summary: '홈페이지, 앱, 시스템, AI를 새로 만들 때',
     situations: [
-      '이번 분기 안에 앱이나 자동화를 출시해야 해요.',
+      '회사 홈페이지를 새로 만들고 싶어요.',
       'AI로 초안은 만들었는데 배포랑 연동에서 막혔어요.',
       '엑셀 보고서랑 수작업을 자동화하고 싶어요.',
     ],
@@ -274,7 +244,7 @@ export const inquiryTypes = [
         name: 'result',
         type: 'checks',
         label: '필요한 결과물',
-        options: ['웹·앱 출시', 'AI로 만든 초안 배포·수습', '이커머스·광고 데이터 자동화', 'RAG·OCR 사내 도구', '기타'],
+        options: ['홈페이지', '웹·업무 시스템', '모바일 앱', 'AI·업무 자동화', '기타'],
       },
       {
         name: 'deadline',
@@ -286,7 +256,7 @@ export const inquiryTypes = [
         name: 'budget',
         type: 'select',
         label: '예산',
-        options: ['150~400만 원', '400~1,000만 원', '1,000만 원 이상', '견적 후 결정'],
+        options: ['150만 원 이하', '150~400만 원', '400~1,000만 원', '1,000만 원 이상', '견적 후 결정'],
       },
       {
         name: 'message',

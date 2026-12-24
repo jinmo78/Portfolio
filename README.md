@@ -1,6 +1,6 @@
 # Portfolio
 
-John.K 1인 AI·프로덕트 스튜디오 웹사이트입니다.
+운영 중인 서비스의 유지보수와 웹·앱·AI 개발을 의뢰받는 JOHN.K 웹사이트입니다.
 
 - **Live:** https://johnk.co.kr/
 - **문서:** [docs/PROJECT.md](docs/PROJECT.md)
@@ -32,6 +32,6 @@ DNS·HTTPS 상세는 [docs/PROJECT.md](docs/PROJECT.md) 배포 섹션을 참고�
 
 ## 콘텐츠 수정
 
-`src/data/portfolio.js`에서 문구, 서비스, 프로젝트, 경력을 수정합니다.
+`src/data/portfolio.js`에서 문구, 서비스, 프로젝트를 수정합니다.
 
 자세한 구조·디자인 가이드·필드 설명은 [docs/PROJECT.md](docs/PROJECT.md)를 참고하세요.

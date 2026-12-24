@@ -4,7 +4,7 @@ import InquiryForm from './InquiryForm'
 
 export default function Contact({ type, onTypeChange, copyEmail, copyLabel }) {
   return (
-    <section id="contact" className="section-space border-y border-line bg-paper">
+    <section id="contact" className="section-space border-b border-line">
       <div className="shell">
         <p className="studio-label" lang="en">Contact</p>
         <h2 className="section-title mt-3">{contact.title}</h2>
