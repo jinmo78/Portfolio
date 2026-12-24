@@ -9,7 +9,7 @@ export default function Projects() {
         id="projects"
         label="02 — Projects"
         title="프로젝트"
-        description="루미와 PDF OCR로 Agent·RAG를 시작합니다. 그다음이 출시 앱과 웹입니다."
+        description="AI 자동화부터 앱, 웹, 게임까지 직접 기획하고 만든 프로젝트입니다."
       />
       <ProjectCarousel projects={projects} />
     </section>

@@ -34,6 +34,11 @@ const categoryMeta = {
     neon: 'text-emerald-400 drop-shadow-[0_0_10px_rgba(52,211,153,0.45)]',
     hoverBorder: 'hover:border-emerald-500/50 hover:shadow-emerald-500/10',
   },
+  Web: {
+    label: 'WEB APP',
+    neon: 'text-sky-400 drop-shadow-[0_0_10px_rgba(56,189,248,0.45)]',
+    hoverBorder: 'hover:border-sky-400/50 hover:shadow-sky-500/10',
+  },
   AI: {
     label: 'AI CHAT APP',
     neon: 'text-sky-400 drop-shadow-[0_0_10px_rgba(56,189,248,0.45)]',

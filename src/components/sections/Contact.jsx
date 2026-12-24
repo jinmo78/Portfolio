@@ -1,5 +1,5 @@
 import SectionHeading from '../ui/SectionHeading'
-import { site } from '../../data/portfolio'
+import { channels, site } from '../../data/portfolio'
 
 const links = [
   {
@@ -24,7 +24,7 @@ export default function Contact() {
         id="contact"
         label="05 — Contact"
         title="연락처"
-        description="AI Agent 개발 포지션 채용·협업 문의를 환영합니다."
+        description="웹·앱·AI 서비스 개발 의뢰와 협업 문의를 환영합니다."
       />
       <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-6 backdrop-blur-sm sm:p-8">
         <p className="max-w-md text-sm leading-relaxed text-slate-400">
@@ -51,6 +51,24 @@ export default function Contact() {
           ))}
         </div>
       </div>
+
+      <h3 className="mt-10 text-lg font-bold tracking-tight text-slate-50">블로그 · 유튜브</h3>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {channels.map((channel) => (
+          <li key={channel.href}>
+            <a
+              href={channel.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block h-full rounded-xl border border-slate-800 bg-slate-900 p-4 transition-colors hover:border-sky-400/40"
+            >
+              <span className="text-xs font-medium text-emerald-400">{channel.type}</span>
+              <span className="mt-1 block text-sm font-bold text-slate-100">{channel.name}</span>
+              <span className="mt-1 block text-sm text-slate-400">{channel.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
