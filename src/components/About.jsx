@@ -2,8 +2,8 @@ import { about, site } from '../data/portfolio'
 
 export default function About() {
   return (
-    <section id="about" className="bg-surface py-20 sm:py-32">
-      <div className="shell grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-10">
+    <section id="about" className="py-16 sm:py-24 lg:py-28">
+      <div className="shell grid gap-7 lg:grid-cols-[5fr_7fr] lg:gap-12">
         <div>
           <img
             src={site.profileImage}
@@ -11,28 +11,28 @@ export default function About() {
             width="240"
             height="240"
             loading="lazy"
-            className="size-20 rounded-full"
+            className="size-20 rounded-full border border-line bg-white"
           />
-          <h2 className="mt-6 text-[2rem] leading-tight font-bold sm:text-5xl sm:leading-[1.2]">{about.title}</h2>
-          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted">{about.body}</p>
+          <h2 className="section-title mt-5">{about.title}</h2>
+          <p className="mt-4 max-w-md text-[17px] leading-[1.65] text-muted">{about.body}</p>
         </div>
 
-        <div>
-          <ol className="border-b border-line">
+        <div className="rounded-3xl border border-line bg-white p-4 shadow-card sm:p-7">
+          <ol className="relative grid gap-6 before:absolute before:top-3.5 before:bottom-0 before:left-[5px] before:w-px before:bg-line">
             {about.career.map((job) => (
-              <li key={job.company} className="grid gap-x-6 gap-y-1 border-t border-line py-6 sm:grid-cols-[7rem_1fr]">
-                <p className="text-[15px] leading-7 text-muted tabular-nums">{job.period}</p>
+              <li key={job.company} className="relative grid gap-2.5 pl-6 before:absolute before:top-2 before:left-0 before:size-3 before:rounded-full before:border before:border-accent/30 before:bg-[#e8efff] before:ring-4 before:ring-white sm:grid-cols-[6.75rem_1fr] sm:gap-4">
+                <p className="w-fit self-start rounded-full border border-line bg-paper px-2.5 py-0.5 text-sm font-semibold text-muted tabular-nums">{job.period}</p>
                 <div>
-                  <h3 className="text-lg font-bold">
-                    {job.company}
-                    <span className="ml-2 text-[15px] font-normal tracking-normal text-muted">{job.role}</span>
+                  <h3 className="text-lg leading-[1.25] font-bold">
+                    {job.company}{' '}
+                    <span className="inline-block text-sm font-medium tracking-normal text-muted">{job.role}</span>
                   </h3>
-                  <p className="mt-1 leading-relaxed">{job.summary}</p>
+                  <p className="mt-1 text-muted">{job.summary}</p>
                 </div>
               </li>
             ))}
           </ol>
-          <div className="mt-6 grid gap-3 text-[15px] leading-relaxed text-muted">
+          <div className="mt-6 grid gap-2.5 border-t border-line pt-5 text-muted">
             <p>{about.others}</p>
             <p>{about.education}</p>
           </div>

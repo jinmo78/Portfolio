@@ -1,55 +1,63 @@
 function PhoneWireframe() {
   return (
-    <div className="flex h-full flex-col gap-[5%] bg-[#fbfbfa] p-[9%]">
-      <div className="h-[4%] w-1/2 rounded bg-[#c9c9c4]" />
-      <div className="h-[24%] rounded-lg bg-[#e4e4df]" />
-      {[80, 65, 72].map((width) => (
+    <div className="flex h-full flex-col gap-[5%] bg-paper p-[9%]">
+      <div className="h-[4%] w-1/2 rounded bg-line" />
+      <div className="h-[24%] rounded-lg bg-line" />
+      {['w-2/3', 'w-1/2', 'w-3/5'].map((width) => (
         <div key={width} className="flex h-[11%] items-center gap-[6%] rounded-lg border border-line px-[6%]">
-          <div className="aspect-square h-1/2 rounded bg-[#d6d6d1]" />
-          <div className="h-[16%] rounded bg-[#d6d6d1]" style={{ width: `${width * 0.7}%` }} />
+          <div className="aspect-square h-1/2 rounded bg-line" />
+          <div className={`h-[16%] rounded bg-line ${width}`} />
         </div>
       ))}
-      <div className="mt-auto h-[8%] rounded-lg bg-[#c9c9c4]" />
+      <div className="mt-auto h-[8%] rounded-lg bg-line" />
     </div>
   )
 }
 
 const receiptRows = [
-  [58, 26],
-  [44, 20],
-  [66, 30],
-  [50, 22],
+  ['아메리카노', '4,500'],
+  ['카페라테', '5,000'],
+  ['크루아상', '3,800'],
 ]
 
 function ReceiptWireframe() {
   return (
-    <div className="grid h-full grid-cols-[2fr_3fr] gap-[5%] bg-[#fbfbfa] p-[5%]">
-      <div className="flex flex-col justify-between border border-line bg-white px-[10%] py-[14%]">
-        <div className="mx-auto h-1.5 w-1/2 bg-[#bdbdb8]" />
-        <div className="-mx-[6%] grid gap-2 border-[1.5px] border-accent px-[6%] py-2.5 sm:gap-3 sm:py-3">
+    <div className="grid h-full grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)] items-center gap-1.5 bg-[#f6f8fc] p-2 sm:gap-2.5 sm:p-3">
+      <div className="border border-line bg-white px-1.5 py-2.5 shadow-card sm:px-2">
+        <p className="text-center text-[11px] font-bold leading-tight text-ink">영수증</p>
+        <div className="mt-2 grid gap-1 rounded-sm border border-dashed border-accent/55 bg-[#f1f5ff] p-1">
           {receiptRows.map(([name, price]) => (
-            <div key={name} className="flex h-1.5 justify-between">
-              <div className="bg-[#d6d6d1]" style={{ width: `${name}%` }} />
-              <div className="bg-[#d6d6d1]" style={{ width: `${price}%` }} />
+            <div key={name} className="flex justify-between gap-0.5 text-[9px] leading-tight tabular-nums sm:text-[10px]">
+              <span>{name}</span>
+              <span>{price}</span>
             </div>
           ))}
         </div>
-        <div className="flex h-1.5 justify-between">
-          <div className="w-1/4 bg-[#bdbdb8]" />
-          <div className="w-1/3 bg-[#bdbdb8]" />
+        <div className="mt-2 flex justify-between gap-1 border-t border-dashed border-line pt-1 text-[10px] font-semibold tabular-nums">
+          <span>합계</span>
+          <span>13,300</span>
         </div>
       </div>
-      <div className="flex flex-col text-[11px] text-muted sm:text-xs">
-        <div className="flex justify-between border-b border-ink pb-2 font-semibold text-ink">
-          <span>상품명</span>
-          <span>금액</span>
-        </div>
-        {receiptRows.map(([name, price]) => (
-          <div key={name} className="flex flex-1 items-center justify-between border-b border-line">
-            <div className="h-2 rounded-sm bg-[#d6d6d1]" style={{ width: `${name}%` }} />
-            <div className="h-2 rounded-sm bg-[#bdbdb8]" style={{ width: `${price}%` }} />
-          </div>
-        ))}
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="size-4 text-accent sm:size-5">
+        <path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="overflow-hidden rounded-md border border-line bg-white shadow-card">
+        <table className="w-full text-[10px] leading-tight tabular-nums sm:text-[11px]">
+          <thead className="bg-[#eaf0fe] text-ink">
+            <tr>
+              <th scope="col" className="px-1.5 py-2 text-left font-semibold sm:px-2">상품명</th>
+              <th scope="col" className="px-1.5 py-2 text-right font-semibold sm:px-2">금액</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {receiptRows.map(([name, price]) => (
+              <tr key={name}>
+                <td className="px-1.5 py-2 sm:px-2">{name}</td>
+                <td className="px-1.5 py-2 text-right sm:px-2">{price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   )
@@ -57,10 +65,6 @@ function ReceiptWireframe() {
 
 const wireframes = { phone: PhoneWireframe, receipt: ReceiptWireframe }
 
-/**
- * 프로젝트 화면 자리. src가 있으면 이미지를, 없으면 와이어프레임을 보여줍니다.
- * frame: 'phone' | 'browser'
- */
 export default function MediaSlot({ frame = 'phone', src, alt = '', wireframe = 'phone', eager = false, className = '' }) {
   const Wireframe = wireframes[wireframe]
   const content = src ? (
@@ -69,7 +73,7 @@ export default function MediaSlot({ frame = 'phone', src, alt = '', wireframe = 
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
-      className="h-full w-full object-cover object-top"
+      className="h-full w-full object-contain object-top"
     />
   ) : (
     <div aria-hidden="true" className="h-full">
@@ -79,18 +83,25 @@ export default function MediaSlot({ frame = 'phone', src, alt = '', wireframe = 
 
   if (frame === 'browser') {
     return (
-      <div className={`overflow-hidden rounded-lg border border-line bg-white ${className}`}>
-        <div aria-hidden="true" className="flex h-7 items-center border-b border-line px-3">
-          <div className="h-2.5 w-2/5 rounded-sm bg-[#e4e4df]" />
+      <div
+        role={src ? undefined : 'img'}
+        aria-label={src ? undefined : '예시 영수증의 상품명과 금액이 추출되어 표로 정리되는 화면'}
+        className={`overflow-hidden rounded-xl border border-[#cbd2de] bg-white shadow-card ${className}`}
+      >
+        <div aria-hidden="true" className="flex h-7 items-center gap-1 border-b border-line px-3">
+          <span className="size-1.5 rounded-full bg-[#a5afc1]" />
+          <span className="size-1.5 rounded-full bg-[#a5afc1]" />
+          <span className="size-1.5 rounded-full bg-[#a5afc1]" />
+          <span className="ml-2 h-2 w-2/5 rounded-full bg-line" />
         </div>
-        <div className="aspect-[16/10]">{content}</div>
+        <div className={src ? 'aspect-[16/10]' : undefined}>{content}</div>
       </div>
     )
   }
 
   return (
-    <div className={`overflow-hidden rounded-[1.5rem] border-[5px] border-[#0c0c0c] bg-white ${className}`}>
-      <div className="aspect-[9/16]">{content}</div>
+    <div className={`phone-frame ${className}`}>
+      <div className="phone-screen">{content}</div>
     </div>
   )
 }

@@ -4,13 +4,19 @@
 @theme {
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
     'Malgun Gothic', sans-serif;
-  --color-paper: #f7f7f5;
+  --color-paper: #fafafa;
   --color-surface: #ffffff;
-  --color-ink: #161616;
-  --color-muted: #5c5c58;
-  --color-line: #dededa;
+  --color-ink: #181b23;
+  --color-muted: #535b68;
+  --color-line: #e5e7eb;
   --color-accent: #1f4fd8;
   --color-accent-strong: #173ca6;
+  --shadow-card: 0 1px 2px rgb(24 27 35 / 4%), 0 12px 36px -26px rgb(24 27 35 / 22%);
+}
+
+:root {
+  --mobile-bar-space: calc(4.5rem + env(safe-area-inset-bottom));
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -21,6 +27,8 @@
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
     word-break: keep-all;
     overflow-wrap: break-word;
   }
@@ -29,7 +37,8 @@
   h2,
   h3 {
     text-wrap: balance;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
   }
 
   p {
@@ -52,38 +61,6 @@
   }
 }
 
-/* 첫 화면의 앱 화면: 들어올 때 한 번 올라오고, 스크롤하면 서로 다른 속도로 움직입니다. */
-@media (prefers-reduced-motion: no-preference) {
-  .stage-phone {
-    animation: stage-enter 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    animation-delay: var(--delay);
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .stage-drift {
-      animation: stage-drift linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 900px;
-    }
-  }
-}
-
-@keyframes stage-enter {
-  from {
-    transform: translateY(9rem);
-  }
-}
-
-@keyframes stage-drift {
-  to {
-    transform: translateY(var(--drift));
-  }
-}
-
-.on-dark :focus-visible {
-  outline-color: #fff;
-}
-
 @utility shell {
   margin-inline: auto;
   width: 100%;
@@ -95,6 +72,152 @@
   }
 }
 
-.on-dark .on-light :focus-visible {
-  outline-color: var(--color-accent);
+@utility section-title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+@utility button {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-[15px] font-semibold transition-colors motion-reduce:transition-none;
+}
+
+@utility button-primary {
+  @apply bg-accent text-white hover:bg-accent-strong;
+}
+
+@utility button-secondary {
+  @apply border border-line bg-surface text-ink hover:border-accent/30 hover:bg-paper;
+}
+
+.hero-stage {
+  background:
+    radial-gradient(ellipse at 50% 100%, #dee6f5, transparent 70%),
+    linear-gradient(155deg, #f9fafc, #edf0f5);
+}
+
+.hero-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(0.375rem, 2.4vw, 0.875rem);
+  max-width: 32rem;
+  margin-inline: auto;
+  perspective: 72rem;
+}
+
+.hero-shot {
+  min-width: 0;
+  transform: translateY(var(--rise, 0)) rotate(var(--tilt, 0deg));
+}
+
+.hero-shot:first-child,
+.hero-shot:last-child {
+  display: none;
+}
+
+.hero-shot:nth-child(2) {
+  --tilt: -6deg;
+  --rise: 5%;
+}
+
+.hero-shot:nth-child(3) {
+  z-index: 1;
+}
+
+.hero-shot:nth-child(4) {
+  --tilt: 6deg;
+  --rise: 5%;
+}
+
+@media (min-width: 48rem) {
+  .hero-gallery {
+    grid-template-columns: 1fr 1.08fr 1.18fr 1.08fr 1fr;
+    max-width: 57rem;
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .hero-shot:first-child,
+  .hero-shot:last-child {
+    display: block;
+  }
+
+  .hero-shot:first-child {
+    --tilt: -10deg;
+    --rise: 9%;
+  }
+
+  .hero-shot:last-child {
+    --tilt: 10deg;
+    --rise: 9%;
+  }
+}
+
+.phone-frame {
+  padding: clamp(2px, 0.55vw, 4px);
+  border: 1px solid #353d4b;
+  border-radius: 12% / 6%;
+  background: #20242c;
+  box-shadow: 0 1px 2px rgb(18 28 46 / 24%), 0 12px 22px -9px rgb(18 28 46 / 38%);
+}
+
+.phone-screen {
+  aspect-ratio: 9 / 18;
+  border-radius: 10% / 5%;
+  background: #fff;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .phone-screen img {
+    transition: transform 450ms var(--ease-settle);
+  }
+
+  .phone-frame:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.service-visual {
+  background: radial-gradient(ellipse at 50% 85%, var(--visual-tint), #f8f9fb 85%);
+}
+
+.featured-media {
+  --media-height: clamp(13rem, 30vw, 18rem);
+  height: var(--media-height);
+  background: radial-gradient(ellipse at 50% 90%, var(--visual-tint), #f8f9fb 92%);
+}
+
+.featured-art {
+  width: min(100%, calc(var(--media-height) * 4 / 3));
+}
+
+@supports selector(::details-content) {
+  .archive::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+
+  .archive[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .archive::details-content {
+      transition: grid-template-rows 420ms var(--ease-settle), content-visibility 420ms allow-discrete;
+    }
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy-toast {
+    animation: toast-enter 240ms var(--ease-settle) both;
+  }
 }

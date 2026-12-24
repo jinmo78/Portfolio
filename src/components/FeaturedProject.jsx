@@ -2,84 +2,65 @@ import ExternalLink from './ExternalLink'
 import MediaSlot from './MediaSlot'
 
 const layouts = {
-  lumi: { dark: true, tile: 'lg:col-span-7', body: 'sm:grid-cols-[1fr_1fr]', media: 'h-80 sm:h-auto sm:min-h-[30rem]' },
-  scrap: { tile: 'lg:col-span-5', body: '', media: 'h-72 sm:h-80' },
-  'pdf-ocr': { tile: 'lg:col-span-5', body: '', media: '' },
-  insquare: { dark: true, tile: 'lg:col-span-7', body: 'sm:grid-cols-[1fr_1fr]', media: 'h-72 sm:h-auto sm:min-h-[26rem]' },
+  lumi: { span: 'lg:col-span-7', tint: '#ece5f8' },
+  scrap: { span: 'lg:col-span-5', tint: '#e7eefc' },
+  'pdf-ocr': { span: 'lg:col-span-5', tint: '#e6edf8' },
+  insquare: { span: 'lg:col-span-7', tint: '#e5eeeb' },
 }
 
-function Media({ project, wide, className }) {
-  if (project.frame === 'browser') {
-    return (
-      <div className="self-end px-6 pb-6 sm:px-8 sm:pb-8">
-        <MediaSlot frame="browser" wireframe={project.wireframe} {...project.shots[0]} />
-      </div>
-    )
-  }
-
+function Media({ project }) {
   const [main, second] = project.shots
+
   return (
-    <div className={`relative overflow-hidden ${className}`}>
-      {second ? (
-        <>
-          <MediaSlot {...second} className="absolute top-4 right-6 w-40 sm:-right-16 sm:top-10 sm:w-60" />
-          <MediaSlot {...main} className="absolute top-14 left-6 w-44 sm:top-auto sm:-bottom-10 sm:left-0 sm:w-64" />
-        </>
-      ) : (
-        <MediaSlot
-          wireframe={project.wireframe}
-          {...main}
-          className={`absolute top-4 left-1/2 -translate-x-1/2 ${
-            wide ? 'w-52 sm:top-1/2 sm:w-[17rem] sm:-translate-y-1/2' : 'w-52 sm:top-8 sm:w-60'
-          }`}
-        />
-      )}
+    <div className="featured-media grid place-items-center overflow-hidden border-b border-line" style={{ '--visual-tint': layouts[project.id].tint }}>
+      <div className="featured-art flex h-full items-center justify-center">
+        {project.frame === 'browser' ? (
+          <MediaSlot frame="browser" wireframe={project.wireframe} {...main} className="w-[90%] max-w-[19rem]" />
+        ) : second ? (
+          <>
+            <MediaSlot {...second} className="w-[31%] -rotate-7" />
+            <MediaSlot {...main} className="z-10 -ml-[3%] w-[35%] rotate-5" />
+          </>
+        ) : (
+          <MediaSlot wireframe={project.wireframe} {...main} className="w-[33%]" />
+        )}
+      </div>
     </div>
   )
 }
 
 export default function FeaturedProject({ project }) {
-  const layout = layouts[project.id]
-  const dark = layout.dark
-  const quiet = dark ? 'text-[#b9b9b4]' : 'text-muted'
-
   return (
-    <article
-      className={`grid overflow-hidden rounded-2xl ${layout.tile} ${layout.body} ${
-        dark ? 'bg-[#262625] text-white' : 'on-light bg-paper text-ink'
-      }`}
-    >
-      <div className="flex flex-col p-6 sm:p-8">
-        <h3 className="text-2xl font-bold sm:text-[1.75rem]">{project.title}</h3>
-        <p className={`mt-1 ${quiet}`}>{project.kind}</p>
+    <article className={`grid grid-rows-[auto_1fr] overflow-hidden rounded-3xl border border-line bg-white shadow-card ${layouts[project.id].span}`}>
+      <Media project={project} />
+      <div className="flex flex-col p-5 sm:p-7">
+        <h3 className="text-2xl leading-[1.25] font-bold sm:text-[1.75rem]">{project.title}</h3>
+        <p className="mt-1 text-muted">{project.kind}</p>
 
-        <dl className="mt-6 grid gap-5 text-[15px] leading-relaxed">
+        <dl className="mt-5 grid gap-3.5">
           <div>
-            <dt className="font-semibold">해결한 문제</dt>
-            <dd className={`mt-1 ${quiet}`}>{project.problem}</dd>
+            <dt className="text-sm font-semibold">해결한 문제</dt>
+            <dd className="mt-0.5 text-muted">{project.problem}</dd>
           </div>
           <div>
-            <dt className="font-semibold">핵심 기술</dt>
-            <dd className={`mt-1 ${quiet}`}>{project.tech}</dd>
+            <dt className="text-sm font-semibold">핵심 기술</dt>
+            <dd className="mt-0.5 text-muted">{project.tech}</dd>
           </div>
         </dl>
 
-        <div className="mt-4 flex flex-wrap gap-x-5 sm:mt-auto sm:pt-6">
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
           {project.links.map((link) => (
             <ExternalLink
               key={link.label}
               href={link.href}
-              className={`py-2.5 font-semibold underline underline-offset-4 ${
-                dark ? 'decoration-[#777] hover:decoration-white' : 'text-accent decoration-accent/30 hover:decoration-accent'
-              }`}
+              className="inline-flex min-h-11 items-center rounded-full border border-line px-3.5 text-sm font-semibold text-accent-strong transition-colors hover:border-accent/30 hover:bg-paper motion-reduce:transition-none"
             >
               {link.label}
             </ExternalLink>
           ))}
-          {project.status && <p className={`py-2.5 ${quiet}`}>{project.status}</p>}
+          {project.status && <p className="py-2 text-sm font-medium text-muted">{project.status}</p>}
         </div>
       </div>
-      <Media project={project} wide={Boolean(layout.body)} className={layout.media} />
     </article>
   )
 }
