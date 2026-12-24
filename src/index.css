@@ -1,91 +1,100 @@
 @import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --color-page: #0b0f19;
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', sans-serif;
+  --color-paper: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-ink: #161616;
+  --color-muted: #5c5c58;
+  --color-line: #dededa;
+  --color-accent: #1f4fd8;
+  --color-accent-strong: #173ca6;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--color-page);
-  @apply text-slate-100 antialiased;
-  font-family: var(--font-sans);
-}
-
-::selection {
-  @apply bg-emerald-400/25 text-emerald-200;
-}
-
-@keyframes profile-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes profile-glow-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.profile-avatar {
-  animation: profile-float 5s ease-in-out infinite;
-}
-
-.profile-avatar-glow {
-  animation: profile-glow-pulse 4s ease-in-out infinite;
-}
-
-.profile-avatar-image {
-  transition: transform 0.5s ease;
-}
-
-.profile-avatar-frame:hover .profile-avatar-image {
-  transform: scale(1.03);
-}
-
-@media (min-width: 1024px) {
-  .profile-avatar {
-    animation: none;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
-  .profile-avatar-glow {
-    animation: none;
-    opacity: 0.7;
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-.experience-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(51 65 85) transparent;
-  overscroll-behavior-y: auto;
+/* 첫 화면의 앱 화면: 들어올 때 한 번 올라오고, 스크롤하면 서로 다른 속도로 움직입니다. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage-phone {
+    animation: stage-enter 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: var(--delay);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .stage-drift {
+      animation: stage-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 900px;
+    }
+  }
 }
 
-.experience-scroll::-webkit-scrollbar {
-  width: 6px;
+@keyframes stage-enter {
+  from {
+    transform: translateY(9rem);
+  }
 }
 
-.experience-scroll::-webkit-scrollbar-track {
-  background: transparent;
+@keyframes stage-drift {
+  to {
+    transform: translateY(var(--drift));
+  }
 }
 
-.experience-scroll::-webkit-scrollbar-thumb {
-  border-radius: 9999px;
-  background-color: rgb(51 65 85);
+.on-dark :focus-visible {
+  outline-color: #fff;
 }
 
-.experience-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(71 85 105);
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+.on-dark .on-light :focus-visible {
+  outline-color: var(--color-accent);
 }

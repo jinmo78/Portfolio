@@ -1,204 +1,61 @@
 # 프로젝트 문서
 
-John.K 개발자 포트폴리오 웹사이트의 구조, 디자인, 콘텐츠 관리 방법을 정리한 문서입니다.
-
-## 개요
+John.K 1인 AI·프로덕트 스튜디오 웹사이트의 구조, 디자인, 콘텐츠 관리 방법입니다.
 
 | 항목 | 내용 |
 |------|------|
-| **목적** | AI Agent + 웹/앱 출시 포트폴리오 |
-| **기술 스택** | React 19, Vite 8, Tailwind CSS 4 |
+| **대상** | 외주·협업을 검토하는 클라이언트 |
+| **기술** | React 19, Vite 8, Tailwind CSS 4, Pretendard |
 | **배포** | GitHub Pages (GitHub Actions 자동 배포) |
-| **Live URL** | https://johnk.co.kr/ |
-| **저장소** | https://github.com/jinmo78/Portfolio |
+| **주소** | https://johnk.co.kr/ |
 
----
-
-## 폴더 구조
+## 구조
 
 ```
-portfolio/
-├── .github/workflows/deploy.yml   # GitHub Pages 자동 배포
-├── public/                        # 정적 파일, CNAME (johnk.co.kr)
-├── src/
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Header.jsx         # Sticky 글래스모피즘 네비게이션
-│   │   │   └── Footer.jsx
-│   │   ├── sections/
-│   │   │   ├── Intro.jsx          # Hero (소개)
-│   │   │   ├── TechStack.jsx      # 기술 스택 배지
-│   │   │   ├── Projects.jsx       # 개인 프로젝트 목록
-│   │   │   ├── Experience.jsx     # 회사 경력 타임라인
-│   │   │   ├── Certificates.jsx  # 수료증
-│   │   │   └── Contact.jsx        # 연락처
-│   │   └── ui/
-│   │       ├── GlowBackground.jsx # 배경 글로우·그리드
-│   │       ├── ProjectCarousel.jsx # 프로젝트 캐러셀 (모바일 더보기 / PC 슬라이드)
-│   │       ├── ScrollToTopButton.jsx
-│   │       ├── SectionHeading.jsx # 섹션 공통 헤더
-│   │       ├── TechBadge.jsx      # 기술 스택 배지
-│   │       └── ProjectCard.jsx    # 프로젝트 카드
-│   ├── data/
-│   │   └── portfolio.js           # ★ 모든 콘텐츠 데이터
-│   ├── App.jsx
-│   ├── index.css                  # 글로벌 스타일·테마
-│   └── main.jsx
-├── index.html
-├── vite.config.js                 # base: '/' (커스텀 도메인)
-└── package.json
+src/
+├── data/portfolio.js          # 모든 문구와 프로젝트 데이터
+├── hooks/useCopyEmail.js      # 이메일 복사
+├── components/
+│   ├── Header, Hero, Services, Work, About, Contact, Footer
+│   ├── FeaturedProject.jsx    # 대표 프로젝트 카드 (Bento Grid)
+│   ├── Archive.jsx            # 접힌 프로젝트 목록
+│   ├── ServiceVisual.jsx      # 서비스별 그림
+│   ├── MediaSlot.jsx          # 화면 이미지 자리
+│   └── MobileActionBar.jsx    # 모바일 하단 문의 바
+├── assets/shots/              # 앱 화면 이미지
+└── index.css                  # 색, 글꼴, 공통 스타일
 ```
 
----
+## 디자인 기준
 
-## 페이지 섹션 구성
+| 용도 | 토큰 | 값 |
+|------|------|-----|
+| 배경 | `paper` | `#F7F7F5` |
+| 카드·밝은 섹션 | `surface` | `#FFFFFF` |
+| 본문 | `ink` | `#161616` |
+| 보조 글자 | `muted` | `#5C5C58` |
+| 구분선 | `line` | `#DEDEDA` |
+| 포인트 | `accent` | `#1F4FD8` |
 
-스크롤 순서:
+- 포인트 색은 첫 화면의 무대, 문의 섹션, 버튼과 링크, 그림의 강조선에 씁니다. 다른 색은 추가하지 않습니다.
+- 움직임은 첫 화면의 앱 화면에만 씁니다. 동작 줄이기 설정에서는 꺼집니다.
+- 색 토큰 이름에 `base`, `sm`, `lg` 같은 글자 크기 이름을 쓰지 않습니다. `text-base`와 겹쳐 글자색이 바뀝니다.
+- 375px 폭을 먼저 맞추고 넓은 화면으로 확장합니다.
 
-1. **Navbar** — 상단 고정, 앵커 링크 네비게이션
-2. **Hero (소개)** — 아이덴티티 헤드라인 + 프로필 이미지 영역
-3. **Tech Stack** — 인터랙티브 기술 배지 클라우드
-4. **Projects** — Flutter / Godot / React 프로젝트 카드
-5. **Experience** — SI 웹 개발 경력 버티컬 타임라인
-6. **Certificates** — 수료증 카드
-7. **Contact** — 이메일
+## 콘텐츠 수정
 
----
+`src/data/portfolio.js`에서 수정합니다.
 
-## 디자인 가이드라인
+- **대표 프로젝트** `featured`: 문제, 기술, 링크, 화면. 카드 크기는 `FeaturedProject.jsx`의 `layouts`에서 `id`로 정합니다.
+- **나머지 프로젝트** `archive`: `href`가 없으면 링크 없이 표시됩니다.
+- **경력** `about.career`
 
-### 컬러
+### 화면 이미지 넣기
 
-| 용도 | Tailwind 클래스 |
-|------|-----------------|
-| 베이스 배경 | `#0B0F19` (`--color-page`) |
-| 카드 배경 | `bg-slate-900` |
-| 테두리 | `border-slate-800` |
-| 본문 텍스트 | `text-slate-400` |
-| 제목 | `text-slate-50`, `font-bold`, `tracking-tight` |
-| 포인트 (에메랄드) | `text-emerald-400` — 라벨, CTA, 체크 아이콘 |
-| 포인트 (스카이) | `text-sky-400` — 보조 강조, 기간, 아이콘 |
+1. 이미지를 `src/assets/shots/`에 WebP로 넣습니다. 휴대폰 화면은 9:16, 브라우저 화면은 16:10 비율입니다.
+2. `portfolio.js`에서 import한 뒤 해당 프로젝트의 `shots`에 `{ src, alt }`를 추가합니다.
 
-### 공통 UI 패턴
-
-- **네비게이션**: `sticky top-0 backdrop-blur-md bg-slate-900/60`
-- **섹션 구분**: `border-t border-slate-800/50`
-- **카드 호버**: `hover:scale-[1.02] duration-300` + 테두리·그림자 강조
-- **배지**: `bg-slate-800/50 border-slate-700` + `hover:-translate-y-0.5`
-
-### 폰트
-
-- **본문**: Inter (`--font-sans`)
-- **코드·라벨**: JetBrains Mono (`--font-mono`)
-
----
-
-## 섹션별 상세
-
-### Hero (`Intro.jsx`)
-
-- 2열 레이아웃: 왼쪽 아이덴티티 텍스트, 오른쪽 프로필 영역
-- 헤드라인 예시: *"플랫폼을 넘나드는 솔루션 빌더, 개발자 John.K입니다."*
-- 프로필 이미지 미설정 시 이니셜 플레이스홀더 표시
-
-### Tech Stack (`TechStack.jsx` + `TechBadge.jsx`)
-
-- 카테고리 카드 대신 **배지 클라우드** 형태
-- `skillBadges` 배열에서 기술명·accent 색상 관리
-
-### Projects (`Projects.jsx` + `ProjectCarousel.jsx` + `ProjectCard.jsx`)
-
-- 모바일: 처음 3개 + "프로젝트 더 보기"
-- 데스크톱: 슬라이드당 6개, 좌우 화살표 캐러셀
-- 1페이지: 출시 앱 6개 (정책 사이트와 동일 순서)
-- 하단 CTA: **Live Demo / 앱 소개 / 스토어**
-
-### Experience (`Experience.jsx`)
-
-- `border-l-2 border-slate-800` 버티컬 타임라인
-- 왼쪽: 기간 · 직무 · sector 배지 · 회사명
-- 오른쪽: 설명 · 에메랄드 체크 아이콘 성과 목록 · 기술 태그
-- 데스크톱: 내부 스크롤 박스 + 스크롤 체이닝
-
-### Certificates (`Certificates.jsx`)
-
-- `certificates` 배열에서 제목·발급기관·기간·이미지 관리
-- 2열 카드, 이미지 클릭 시 원본 확대
-
-### Contact (`Contact.jsx`)
-
-- 이메일 버튼
-
----
-
-## 콘텐츠 수정 가이드
-
-모든 텍스트 데이터는 **`src/data/portfolio.js`** 한 곳에서 관리합니다.
-
-### 프로필 정보
-
-```javascript
-export const site = {
-  name: 'John.K',
-  identityLead: '플랫폼을 넘나드는 솔루션 빌더,',
-  identityTail: '개발자',
-  tagline: '비즈니스와 사용자 경험을 잇는 코드를 만듭니다.',
-  email: 'ilovejs97@gmail.com',
-  profileImage,  // src/assets/ 또는 import
-}
-```
-
-### 기술 스택 배지 추가
-
-```javascript
-export const skillBadges = [
-  { name: 'React', accent: 'emerald' },  // emerald | sky
-  // ...
-]
-```
-
-### 프로젝트 추가
-
-```javascript
-{
-  title: '프로젝트명',
-  slogan: '한 줄 소개',          // 선택
-  category: 'Flutter',           // Flutter | Godot | React | Next.js | Python | PHP | Game | AI
-  categoryLabel: 'FLUTTER APP',  // 카드 상단 네온 라벨
-  description: '...',
-  tech: ['Flutter', 'Dart'],
-  link: 'https://...',           // Live Demo 또는 앱 소개
-  linkLabel: '앱 소개',          // 기본값: Live Demo
-  appStoreUrl: 'https://...',    // 선택
-  playStoreUrl: 'https://...',   // 선택
-}
-```
-
-### 수료증 추가
-
-```javascript
-{
-  title: '과정명',
-  issuer: '스파르타클럽',
-  period: '2026.04.20 — 2026.08.11',
-  issued: '2026.09.03',
-  image: certAiEngineering,  // src/assets/certificates/
-}
-```
-
-### 경력 추가
-
-```javascript
-{
-  company: '회사명',
-  role: '웹 개발자',
-  sector: 'SI',
-  period: '2022 — 현재',
-  description: '...',
-  highlights: ['성과 1', '성과 2'],
-  tech: ['PHP 8.4', 'MariaDB'],
-}
-```
+`shots`가 비어 있으면 `wireframe`에 지정한 와이어프레임(`phone`, `receipt`)이 나옵니다.
 
 ---
 
