@@ -28,6 +28,7 @@ export default function Header() {
   useEffect(() => {
     const sections = navItems.map(({ id }) => document.getElementById(id))
     const update = () => {
+      header.current.classList.toggle('scrolled', window.scrollY > 12)
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       const current = sections.findLast(section => section.getBoundingClientRect().top <= 110)
       setActive(atEnd ? 'contact' : current?.id ?? '')
@@ -48,7 +49,7 @@ export default function Header() {
   return (
     <header
       ref={header}
-      className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-lg"
+      className="sticky top-0 z-50 site-header"
       onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
       }}
@@ -80,7 +81,7 @@ export default function Header() {
             <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
               className={id === 'contact' ? 'button button-primary' : 'nav-link'}>
               {label}
-              {id === 'contact' && <Icon name="arrow" className="action-arrow size-4" />}
+              {id === 'contact' && <Icon name="external" className="action-arrow size-4" />}
             </a>
           ))}
         </nav>

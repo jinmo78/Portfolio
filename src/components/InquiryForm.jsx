@@ -4,7 +4,7 @@ import { inquiryTypes, site } from '../data/portfolio'
 import useCopyText from '../hooks/useCopyText'
 
 const inputClass =
-  'mt-2 block min-h-12 w-full rounded-xl border border-[#858d9b] bg-white px-4 py-2.5 text-base text-ink placeholder:text-[#6b7280]'
+  'mt-2 block min-h-12 w-full rounded-xl border border-[#858f88] bg-white px-4 py-2.5 text-base text-ink placeholder:text-[#6b7280]'
 
 function Label({ children, required }) {
   return (
@@ -28,7 +28,7 @@ function Field({ field }) {
           {options.map((option) => (
             <label
               key={option}
-              className="flex min-h-12 cursor-pointer items-center rounded-xl border border-[#929db0] bg-white px-4 text-[15px] has-checked:border-accent has-checked:bg-accent has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+              className="flex min-h-12 cursor-pointer items-center rounded-xl border border-[#89978f] bg-white px-4 text-[15px] has-checked:border-accent has-checked:bg-accent has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
             >
               <input type="checkbox" name={name} value={option} className="sr-only" />
               {option}
@@ -105,7 +105,7 @@ function TypeCard({ option, selected, onSelect }) {
   return (
     <label
       className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors motion-reduce:transition-none has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent lg:p-5 ${
-        selected ? 'border-accent bg-[#edf3ff] ring-1 ring-inset ring-accent' : 'border-line bg-white hover:border-accent/45'
+        selected ? 'border-accent bg-[#e6f2ea] ring-1 ring-inset ring-accent' : 'border-line bg-white hover:border-accent/45'
       }`}
     >
       <input

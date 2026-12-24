@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Header from './components/Header'
@@ -45,9 +46,10 @@ export default function App() {
         <Hero onInquire={setInquiryType} />
         <Services onInquire={setInquiryType} />
         <Work />
+        <About />
         <Contact type={inquiryType} onTypeChange={setInquiryType} copyEmail={copy} copyLabel={label} />
       </main>
-      <Footer />
+      <Footer copyEmail={copy} copyLabel={label} />
       <MobileActionBar copyEmail={copy} copyLabel={label} />
       <div role="status" aria-atomic="true" className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--mobile-bar-space)+0.75rem)] z-50 flex justify-center md:bottom-6">
         {message && (

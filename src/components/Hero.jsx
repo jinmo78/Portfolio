@@ -1,36 +1,46 @@
-import { inquiryTypes, site } from '../data/portfolio'
+import { useState } from 'react'
+import stack from '../assets/stack.webp'
+import MediaSlot from './MediaSlot'
+import { featured, inquiryTypes, site } from '../data/portfolio'
 import Icon from './Icon'
 
 const ctaClass = { primary: 'button-primary', secondary: 'button-secondary', text: 'button-text' }
 
-const monthlyWork = [
-  ['예약 화면 오류 수정', '완료'],
-  ['데이터 백업 확인', '완료'],
-  ['보안 인증서 갱신', '완료'],
-  ['주문 목록 속도 개선', '진행 중'],
-]
+const apps = featured.filter(project => project.shots.length)
+const count = apps.length + 1
 
-function MonthlyBoard() {
+function Showcase() {
+  const [index, setIndex] = useState(0)
+  const project = apps[index - 1]
+  const step = delta => setIndex(current => (current + delta + count) % count)
+
   return (
-    <figure className="hero-stage">
-      <div className="w-full max-w-md rounded-3xl border border-line bg-white p-6 shadow-[0_2px_4px_#15244d14,0_24px_40px_-20px_#15244d42] sm:p-8">
-        <figcaption className="flex items-center justify-between gap-3">
-          <strong className="text-xl">이번 달 작업</strong>
-          <span className="rounded-full bg-paper px-3 py-1 text-sm text-muted">예시</span>
-        </figcaption>
-        <ul className="mt-4 divide-y divide-line">
-          {monthlyWork.map(([name, status]) => (
-            <li key={name} className="flex items-center justify-between gap-3 py-3.5">
-              {name}
-              <span className={`inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold ${status === '완료' ? 'text-muted' : 'text-accent'}`}>
-                {status === '완료' && <Icon name="check" className="size-4" />}
-                {status}
-              </span>
-            </li>
-          ))}
-        </ul>
+    <div className="showcase">
+      <div className="artboard">
+        <span aria-hidden="true" className="marks" />
+        {project ? (
+          <a key={project.id} className="app-pair" href={`#work-${project.id}`}>
+            {project.shots.map(shot => <MediaSlot key={shot.src} {...shot} eager />)}
+          </a>
+        ) : (
+          <img className="stack" src={stack} fetchPriority="high" width="1254" height="1254" alt="" />
+        )}
       </div>
-    </figure>
+      <div className="pager">
+        <button type="button" className="showcase-prev" onClick={() => step(-1)} aria-label="이전 이미지">
+          <Icon name="arrow" className="size-4 rotate-180" />
+        </button>
+        <span aria-live="polite" aria-atomic="true">
+          <span className="sr-only">{project?.title ?? site.positioning}</span>
+          0{index + 1}
+          <span className="track"><span style={{ width: `${100 * (index + 1) / count}%` }} /></span>
+          <span className="text-muted">0{count}</span>
+        </span>
+        <button type="button" className="showcase-next" onClick={() => step(1)} aria-label="다음 이미지">
+          <Icon name="arrow" className="size-4" />
+        </button>
+      </div>
+    </div>
   )
 }
 
@@ -60,7 +70,7 @@ export default function Hero({ onInquire }) {
             ))}
           </nav>
         </div>
-        <MonthlyBoard />
+        <Showcase />
       </div>
     </section>
   )

@@ -6,7 +6,7 @@ import Icon from './Icon'
 
 export default function Work() {
   return (
-    <section id="work" className="section-space border-y border-line bg-paper">
+    <section id="work" className="section-space">
       <div className="shell">
         <p className="studio-label" lang="en">Selected Works</p>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
@@ -16,7 +16,7 @@ export default function Work() {
             <Icon name="external" className="size-4" />
           </ExternalLink>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 grid gap-6">
           {featured.map(project => <FeaturedProject key={project.id} project={project} />)}
         </div>
         <Archive />
