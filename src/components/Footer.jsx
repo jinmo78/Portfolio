@@ -1,18 +1,24 @@
-import { channels, site } from '../data/portfolio'
+import { site } from '../data/portfolio'
 import ExternalLink from './ExternalLink'
 import { Brand } from './Header'
 import Icon from './Icon'
 
-const groups = [
-  { type: '블로그', label: 'BLOG' },
-  { type: '유튜브', label: 'YOUTUBE' },
-]
-
 export default function Footer({ copyEmail, copyLabel }) {
   return (
     <footer className="site-footer">
-      <div className="shell footer-layout">
-        <div className="footer-identity">
+      <div className="shell">
+        <div className="footer-inquiry">
+          <div>
+            <h2>함께 만들고 싶은 <span>프로젝트가 있으신가요?</span></h2>
+            <p>웹 · 앱 · AI 개발 프로젝트에 대해 이야기 나눠보세요.</p>
+          </div>
+          <a href="#contact" className="button footer-cta">
+            프로젝트 문의하기
+            <Icon name="external" className="size-5" />
+          </a>
+        </div>
+
+        <div className="footer-info">
           <Brand />
           <div className="footer-email">
             <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -20,30 +26,13 @@ export default function Footer({ copyEmail, copyLabel }) {
               <Icon name="copy" className="size-4" />
             </button>
           </div>
+          <ExternalLink href="https://truelab-dev.tistory.com/" className="footer-blog">
+            <span lang="en">Blog</span>
+            엉클트루
+            <Icon name="external" className="size-4" />
+          </ExternalLink>
+          <p className="footer-credit">© {site.name}</p>
         </div>
-
-        <nav aria-label="블로그 및 유튜브">
-          {groups.map(({ type, label }) => (
-            <details key={type} open>
-              <summary>
-                <span lang="en">{label}</span>
-                <span className="footer-toggle" aria-hidden="true" />
-              </summary>
-              <ul>
-                {channels.filter(channel => channel.type === type).map(channel => (
-                  <li key={channel.href}>
-                    <ExternalLink href={channel.href} className="footer-link">
-                      <span>{channel.name}</span>
-                      <Icon name="external" className="size-4" />
-                    </ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ))}
-        </nav>
-
-        <p className="footer-credit">© {site.name}</p>
       </div>
     </footer>
   )
