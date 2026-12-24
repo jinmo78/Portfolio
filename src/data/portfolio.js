@@ -13,8 +13,11 @@ export const site = {
   email: 'ilovejs97@gmail.com',
   // 줄이 바뀌어도 되는 단위로 나눕니다.
   headline: ['AI 기능부터', '앱 출시, 서버까지', '한 사람이 맡습니다.'],
-  intro:
-    '22년 경력 개발자가 운영하는 1인 AI\u2060·\u2060프로덕트 스튜디오입니다. 상담한 사람이 직접 설계하고 개발합니다.',
+  // 문장마다 한 줄씩 표시합니다.
+  intro: [
+    '22년 경력 개발자가 운영하는 1인 AI\u2060·\u2060프로덕트 스튜디오입니다.',
+    '상담부터 설계, 개발, 출시까지 모두 담당합니다.',
+  ],
   profileImage,
 }
 
@@ -38,8 +41,8 @@ export const services = [
     id: 'agent',
     title: 'AI Agent·RAG 구축',
     description:
-      '자료를 찾아 답하고, 매번 손으로 옮기던 일을 AI가 처리하게 만듭니다. 쓰던 업무 도구와 연결하는 일까지 맡습니다.',
-    scope: ['대화형 AI 에이전트', '문서를 근거로 답하는 검색(RAG)', '반복 업무 자동화'],
+      '회사 자료를 찾아 답하는 AI와 반복 업무를 줄여 주는 자동화를 만듭니다. 지금 쓰시는 업무 도구에도 연결해 드립니다.',
+    scope: ['대화형 AI 에이전트', '사내 문서 검색(RAG)', '반복 업무 자동화'],
     tech: 'Python, FastAPI, LangGraph, OpenAI, n8n',
     related: '루미, 블로그·영상 제작 자동화',
   },
@@ -51,7 +54,7 @@ export const services = [
       { src: scrapOcr, alt: '나의 스크랩의 메모 등록 화면' },
     ],
     description:
-      '하나의 코드로 iOS와 Android 앱을 함께 만듭니다. 화면 설계부터 스토어 심사와 출시까지 이어서 진행합니다.',
+      'iOS와 Android 앱을 한 번에 개발합니다. 화면 설계부터 스토어 심사, 출시까지 해 드립니다.',
     scope: ['iOS·Android 동시 개발', '소셜 로그인과 데이터 연동', '스토어 등록과 심사 대응'],
     tech: 'Flutter, Next.js, Firebase, Supabase',
     related: '루미, 나의 스크랩, INSQUARE',
@@ -60,7 +63,7 @@ export const services = [
     id: 'backend',
     title: '백엔드·DB 아키텍처 고도화',
     description:
-      '운영 중인 시스템의 느린 쿼리와 오래된 구조를 점검하고, 서비스에 맞는 순서로 고쳐 나갑니다.',
+      '운영 중인 시스템에서 느린 쿼리와 오래된 구조를 찾아 급한 것부터 고칩니다.',
     scope: ['DB 구조와 쿼리 개선', 'ASP·PHP 레거시 정비와 이전', 'Linux·Windows 서버 운영'],
     tech: 'PHP, Node.js, MariaDB, MS-SQL, Oracle',
     related: '금손95 재고관리, 기업·미디어 사이트 구축',
@@ -74,7 +77,7 @@ export const featured = [
     title: '루미',
     kind: 'AI 캐릭터 대화 앱',
     problem:
-      'AI 캐릭터와의 대화는 맥락이 끊기고, 다음에 할 말을 찾기도 어렵습니다. 지난 대화를 기억하고 이어갈 말을 제안하게 만들었습니다.',
+      'AI 캐릭터와 대화하다 보면 앞에서 한 얘기를 잊어버리거나, 다음에 할 말이 막힐 때가 많습니다. 그래서 지난 대화를 기억하고 다음에 할 말도 추천하게 만들었습니다.',
     tech: 'Flutter, FastAPI, OpenAI, Supabase',
     frame: 'phone',
     shots: [
@@ -92,7 +95,7 @@ export const featured = [
     title: '나의 스크랩',
     kind: '온디바이스 OCR 스크랩 앱',
     problem:
-      '저장한 링크와 캡처는 흩어지면 다시 찾기 어렵습니다. 폴더와 검색으로 모으고, 사진 속 글자는 서버로 보내지 않고 기기 안에서 읽습니다.',
+      '링크나 캡처를 저장해 놓고 나중에 못 찾는 일이 많습니다. 그래서 폴더로 정리하고 검색할 수 있게 했습니다. 사진 속 글자 인식은 서버를 거치지 않고 휴대폰에서 처리합니다.',
     tech: 'Flutter, SQLite, 온디바이스 OCR',
     frame: 'phone',
     shots: [{ src: scrapOcr, alt: '사진 속 글자를 읽어 메모로 저장하는 화면' }],
@@ -113,7 +116,7 @@ export const featured = [
     title: 'PDF OCR 웹앱',
     kind: '영수증 자동 정리',
     problem:
-      '영수증을 보고 손으로 옮겨 적던 상품명과 금액을 자동으로 추출합니다. 메모리를 많이 쓰는 OCR은 별도 서버로 분리했습니다.',
+      '영수증을 보고 일일이 입력하던 상품명과 금액을 자동으로 뽑아 줍니다. 메모리를 많이 쓰는 OCR은 별도 서버에서 돌립니다.',
     tech: 'Python, FastAPI, Streamlit, EasyOCR',
     frame: 'browser',
     wireframe: 'receipt',
@@ -126,7 +129,7 @@ export const featured = [
     title: 'INSQUARE',
     kind: '초대로만 입장하는 사진 공유 앱',
     problem:
-      '가까운 사람끼리만 사진을 나눌 공간이 필요했습니다. 공개 피드를 없애고, 초대 코드나 QR을 받은 사람만 방에 들어오게 했습니다.',
+      '가까운 사람끼리만 사진을 공유할 앱이 마땅치 않았습니다. 그래서 공개 피드를 없애고, 초대 코드나 QR을 받은 사람만 들어올 수 있게 했습니다.',
     tech: 'Flutter, Firebase, Google·Apple·카카오 로그인',
     frame: 'phone',
     shots: [{ src: insquareRoom, alt: 'INSQUARE의 사진 공유 방 화면' }],
@@ -141,8 +144,8 @@ export const archive = [
   {
     group: 'AI·자동화',
     items: [
-      { title: '이슈 블로그 자동화', summary: '이슈 선정부터 초안, 삽화, 검수까지 잇는 제작 파이프라인', href: 'https://uncletrue.tistory.com/' },
-      { title: '기술 블로그 스튜디오', summary: '역할을 나눈 AI 에이전트로 기술 콘텐츠를 만드는 워크플로', href: 'https://truelab-dev.tistory.com/' },
+      { title: '이슈 블로그 자동화', summary: '이슈 선정부터 초안, 삽화, 검수까지 처리하는 블로그 제작 도구', href: 'https://uncletrue.tistory.com/' },
+      { title: '기술 블로그 스튜디오', summary: '여러 AI 에이전트가 역할을 나눠 기술 글을 만드는 도구', href: 'https://truelab-dev.tistory.com/' },
       { title: '밤의 여백', summary: '고전을 소재로 한 쇼츠와 롱폼 영상 제작 자동화', href: 'https://www.youtube.com/@nightmargin_kr' },
       { title: '뮤직비디오 스튜디오', summary: '음원, 가사, 이미지로 가사 영상을 만드는 렌더링 도구', href: 'https://www.youtube.com/@letter_to_human' },
     ],
@@ -173,7 +176,7 @@ export const archive = [
 
 export const about = {
   title: '2004년부터 웹을 만들어 왔습니다.',
-  body: '쇼핑몰과 교육 사이트에서 시작해 대기업 홈페이지와 미디어 플랫폼을 거쳤고, 지금은 AI 서비스와 앱을 만들어 직접 출시하고 운영합니다.',
+  body: '쇼핑몰과 교육 사이트로 시작해 대기업 홈페이지와 미디어 플랫폼을 만들었습니다. 요즘은 AI 서비스와 앱을 만들어 출시하고 운영합니다.',
   career: [
     {
       period: '2020–2026',
@@ -200,10 +203,100 @@ export const about = {
 }
 
 export const contact = {
-  title: '만들고 싶은 것을 메일로 알려 주세요.',
-  description: '1인 AI\u2060·\u2060프로덕트 스튜디오 의뢰와 협업 문의를 받습니다. 정리되지 않은 아이디어도 괜찮습니다.',
-  checklist: ['만들거나 고치고 싶은 것', '원하는 시작 시기와 일정', '생각하는 예산 범위', '참고할 서비스나 자료'],
+  title: '어떤 일로 찾으셨나요?',
+  description: '해당하는 항목을 고르고 간단히 적어 주세요. 기획서는 없어도 됩니다.',
 }
+
+// 첫 화면 버튼, 상황 카드, 문의 양식이 모두 이 목록을 씁니다.
+export const inquiryTypes = [
+  {
+    id: 'monthly',
+    cta: '운영·유지보수 월간 파트너 상담',
+    ctaStyle: 'primary',
+    title: '월간 관리',
+    summary: '운영 중인 서비스를 맡기고 싶을 때',
+    situations: [
+      '담당자가 없거나 퇴사해서 불안해요.',
+      '자잘한 수정이나 장애가 매달 생겨요.',
+      '오래된 PHP·DB·서버를 관리해 줄 사람이 필요해요.',
+    ],
+    fields: [
+      {
+        name: 'environment',
+        type: 'checks',
+        label: '운영 중인 환경',
+        options: ['PHP·웹사이트', '모바일 앱', 'DB·리눅스 서버', 'AI 자동화·API 연동', '잘 모름'],
+      },
+      {
+        name: 'budget',
+        type: 'select',
+        label: '월 예산',
+        options: ['월 80만 원 이하', '월 150만 원 이하', '월 250만 원 이하', '월 250만 원 초과', '협의 필요'],
+      },
+      {
+        name: 'message',
+        type: 'text',
+        label: '가장 급한 문제',
+        placeholder: '예: 가끔 사이트가 느려지는데 원인을 모르겠습니다.',
+      },
+    ],
+  },
+  {
+    id: 'project',
+    cta: '앱 출시·AI 자동화 프로젝트 견적',
+    ctaStyle: 'secondary',
+    title: '건별 프로젝트',
+    summary: '만들 것이 정해져 있을 때',
+    situations: [
+      '이번 분기 안에 앱이나 자동화를 출시해야 해요.',
+      'AI로 초안은 만들었는데 배포랑 연동에서 막혔어요.',
+      '엑셀 보고서랑 수작업을 자동화하고 싶어요.',
+    ],
+    fields: [
+      {
+        name: 'result',
+        type: 'checks',
+        label: '필요한 결과물',
+        options: ['웹·앱 출시', 'AI로 만든 초안 배포·수습', '이커머스·광고 데이터 자동화', 'RAG·OCR 사내 도구', '기타'],
+      },
+      {
+        name: 'deadline',
+        type: 'select',
+        label: '희망 완료 시기',
+        options: ['2~4주 이내 (급함)', '1~2개월 이내', '3개월 이내', '미정'],
+      },
+      {
+        name: 'budget',
+        type: 'select',
+        label: '예산',
+        options: ['150~400만 원', '400~1,000만 원', '1,000만 원 이상', '견적 후 결정'],
+      },
+      {
+        name: 'message',
+        type: 'text',
+        label: '프로젝트 설명',
+        placeholder: '만들고 싶은 것이나 참고할 서비스를 적어 주세요.',
+      },
+    ],
+  },
+  {
+    id: 'unsure',
+    cta: '아직 정해지지 않았습니다 (상황 진단)',
+    ctaStyle: 'text',
+    title: '아직 잘 모르겠어요',
+    summary: '상황을 알려 주시면 어떻게 진행하면 좋을지 말씀드리겠습니다.',
+    situations: [],
+    fields: [
+      {
+        name: 'message',
+        type: 'text',
+        label: '지금 상황',
+        required: true,
+        placeholder: '한두 줄만 적으셔도 됩니다.',
+      },
+    ],
+  },
+]
 
 export const channels = [
   { type: '블로그', name: '엉클트루', href: 'https://uncletrue.tistory.com/' },

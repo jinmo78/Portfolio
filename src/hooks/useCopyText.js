@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { site } from '../data/portfolio'
 
 function legacyCopy(text) {
   const previousFocus = document.activeElement
@@ -19,7 +18,7 @@ function legacyCopy(text) {
   }
 }
 
-export default function useCopyEmail() {
+export default function useCopyText(text, { idle, done }) {
   const [status, setStatus] = useState('idle')
   const timer = useRef(0)
 
@@ -28,11 +27,11 @@ export default function useCopyEmail() {
   const copy = async () => {
     let copied
     try {
-      await navigator.clipboard.writeText(site.email)
+      await navigator.clipboard.writeText(text)
       copied = true
     } catch {
       try {
-        copied = legacyCopy(site.email)
+        copied = legacyCopy(text)
       } catch {
         copied = false
       }
@@ -42,8 +41,8 @@ export default function useCopyEmail() {
     timer.current = setTimeout(() => setStatus('idle'), 2500)
   }
 
-  const label = { idle: '이메일 복사', copied: '복사했습니다', failed: '복사하지 못했습니다' }[status]
-  const message = { idle: '', copied: '이메일이 복사되었습니다', failed: '복사하지 못했습니다' }[status]
+  const label = { idle, copied: '복사했습니다', failed: '복사하지 못했습니다' }[status]
+  const message = { idle: '', copied: done, failed: '복사하지 못했습니다' }[status]
 
   return { copy, label, message }
 }

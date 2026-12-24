@@ -5,7 +5,7 @@ export default function Services() {
   return (
     <section id="services" className="py-16 sm:py-24 lg:py-28">
       <div className="shell">
-        <h2 className="section-title">이런 일을 맡길 수 있습니다</h2>
+        <h2 className="section-title">이런 일을 합니다</h2>
         <div className="mt-7 grid gap-4 sm:mt-10 sm:gap-5">
           {services.map((service) => (
             <article key={service.id} className="grid gap-5 rounded-3xl border border-line bg-white p-4 shadow-card sm:p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-8 lg:p-7">

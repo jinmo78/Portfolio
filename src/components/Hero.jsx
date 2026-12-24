@@ -1,7 +1,13 @@
-import { heroShots, site } from '../data/portfolio'
+import { heroShots, inquiryTypes, site } from '../data/portfolio'
 import MediaSlot from './MediaSlot'
 
-export default function Hero() {
+const ctaClass = {
+  primary: 'button button-primary',
+  secondary: 'button button-secondary',
+  text: 'inline-flex min-h-11 items-center justify-center px-2 text-[15px] font-medium text-muted underline decoration-muted/40 underline-offset-4 transition-colors hover:text-ink motion-reduce:transition-none',
+}
+
+export default function Hero({ onInquire }) {
   return (
     <section id="top" className="shell pt-12 sm:pt-18 lg:pt-24">
       <h1 className="max-w-[61rem] text-[clamp(2.375rem,6.3vw,4.75rem)] font-bold">
@@ -11,15 +17,20 @@ export default function Hero() {
           </span>
         ))}
       </h1>
-      <div className="mt-5 grid gap-5 sm:mt-7 sm:gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-        <p className="max-w-xl text-[17px] leading-[1.65] text-muted">{site.intro}</p>
-        <div className="flex flex-wrap gap-2.5">
-          <a href="#contact" className="button button-primary">
-            프로젝트 문의하기
-          </a>
-          <a href="#work" className="button button-secondary">
-            작업 보기
-          </a>
+      <div className="mt-5 grid gap-5 sm:mt-7 sm:gap-6 lg:grid-cols-[1fr_auto] lg:items-start">
+        <p className="max-w-xl text-[17px] leading-[1.65] text-muted">
+          {site.intro.map((sentence) => (
+            <span key={sentence}>
+              <span className="block">{sentence}</span>{' '}
+            </span>
+          ))}
+        </p>
+        <div className="grid gap-2.5 sm:flex sm:flex-wrap lg:grid lg:w-80">
+          {inquiryTypes.map(({ id, cta, ctaStyle }) => (
+            <a key={id} href="#contact" onClick={() => onInquire(id)} className={ctaClass[ctaStyle]}>
+              {cta}
+            </a>
+          ))}
         </div>
       </div>
 
