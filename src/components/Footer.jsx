@@ -1,68 +1,50 @@
-import { useEffect, useRef } from 'react'
 import { channels, site } from '../data/portfolio'
 import ExternalLink from './ExternalLink'
 import { Brand } from './Header'
 import Icon from './Icon'
 
-const groups = ['블로그', '유튜브']
+const groups = [
+  { type: '블로그', label: 'BLOG' },
+  { type: '유튜브', label: 'YOUTUBE' },
+]
+
+const linkStyle = 'inline-flex min-h-12 items-center rounded-lg transition-colors duration-200 hover:text-accent focus-visible:text-accent motion-reduce:transition-none'
 
 export default function Footer() {
-  const channelsMenu = useRef(null)
-
-  useEffect(() => {
-    const menu = channelsMenu.current
-    const dismiss = event => {
-      if (menu.open && !menu.contains(event.target)) menu.open = false
-    }
-    const escape = event => {
-      if (menu.open && event.key === 'Escape') {
-        menu.open = false
-        menu.querySelector('summary').focus({ preventScroll: true })
-      }
-    }
-    document.addEventListener('pointerdown', dismiss)
-    document.addEventListener('focusin', dismiss)
-    document.addEventListener('keydown', escape)
-    return () => {
-      document.removeEventListener('pointerdown', dismiss)
-      document.removeEventListener('focusin', dismiss)
-      document.removeEventListener('keydown', escape)
-    }
-  }, [])
-
   return (
-    <footer className="pt-8 pb-[calc(5rem+env(safe-area-inset-bottom))] text-[15px] md:pt-10">
-      <div className="shell">
-        <Brand />
-        <div className="mt-4 grid items-start gap-3 border-t border-line pt-4 md:grid-cols-[1fr_auto]">
+    <footer className="bg-white pt-9 pb-[calc(5rem+env(safe-area-inset-bottom))] text-[15px] md:pt-14 lg:pt-16">
+      <div className="shell grid items-start gap-y-8 md:grid-cols-[1fr_30%_20%] md:gap-x-6 lg:gap-x-10">
+        <div>
+          <Brand />
           <div>
-            <a href={`mailto:${site.email}`} className="inline-flex min-h-12 items-center text-muted hover:text-accent">{site.email}</a>
-            <p className="text-sm text-muted">© {site.name}</p>
+            <a href={`mailto:${site.email}`} className={`${linkStyle} text-muted`}>{site.email}</a>
           </div>
-          <details ref={channelsMenu} className="group relative md:min-w-80">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-line px-4 font-semibold hover:border-accent/40 hover:text-accent md:ml-auto md:w-fit [&::-webkit-details-marker]:hidden">
-              블로그·유튜브
-              <Icon name="down" className="size-4 rotate-180 transition-transform group-open:rotate-0 motion-reduce:transition-none" />
-            </summary>
-            <div className="absolute right-0 bottom-full z-40 mb-2 grid max-h-[calc(100dvh-15rem)] w-full gap-3 overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-4 shadow-lg md:w-max md:grid-cols-[auto_auto] md:gap-8 md:p-5">
-              {groups.map(group => (
-                <div key={group}>
-                  <h2 className="mb-1 text-sm font-semibold tracking-normal text-muted">{group}</h2>
-                  <ul>
-                    {channels.filter(channel => channel.type === group).map(channel => (
-                      <li key={channel.href}>
-                        <ExternalLink href={channel.href} className="inline-flex min-h-12 items-center gap-2 font-medium hover:text-accent">
-                          {channel.name}
-                          <Icon name="external" className="size-3.5 text-muted" />
-                        </ExternalLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </details>
+          <p className="text-sm text-muted md:mt-3">© {site.name}</p>
         </div>
+
+        {groups.map(({ type, label }) => (
+          <nav key={type} aria-label={type}>
+            <details className="group/channels">
+              <summary className="inline-flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-lg text-xs font-semibold tracking-[0.14em] text-muted transition-colors duration-200 hover:text-accent motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
+                <span lang="en">{label}</span>
+                <Icon name="down" className="size-3.5 transition-transform duration-200 group-open/channels:rotate-180 motion-reduce:transition-none" />
+              </summary>
+              <ul>
+                {channels.filter(channel => channel.type === type).map(channel => (
+                  <li key={channel.href}>
+                    <ExternalLink href={channel.href} className={`group ${linkStyle} gap-2 font-medium text-ink`}>
+                      {channel.name}
+                      <Icon
+                        name="external"
+                        className="size-3.5 shrink-0 text-muted transition-[color,transform,translate] duration-200 group-hover:text-accent group-focus-visible:text-accent motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                      />
+                    </ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </nav>
+        ))}
       </div>
     </footer>
   )

@@ -298,7 +298,7 @@ export const inquiryTypes = [
   },
   {
     id: 'unsure',
-    cta: '아직 정해지지 않았습니다 (상황 진단)',
+    cta: '먼저 상담만 받아 보기',
     ctaStyle: 'text',
     title: '아직 잘 모르겠어요',
     summary: '상황을 알려 주시면 어떻게 진행하면 좋을지 말씀드리겠습니다.',
