@@ -87,7 +87,7 @@ export const experiences = [
     company: 'DEJAY',
     role: '개발팀 수석연구원',
     sector: 'AI',
-    period: '2020.07 — 현재',
+    period: '2020.07 — 2026.12',
     description:
       '웹 서비스를 출시·운영해 온 기반 위에, Agent·RAG를 익히고 루미와 PDF OCR 배포부터 시작합니다.',
     highlights: [
