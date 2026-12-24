@@ -305,9 +305,6 @@
 
 #services, #contact { background: var(--color-paper); border-block: 1px solid var(--color-line); }
 
-#about { background: white; border-top: 1px solid var(--color-line); }
-#about ol::before { background: #bbcec1; }
-#about .shell > div:last-child { padding-block: 0; border: none; }
 
 .service-icon {
   display: grid;
@@ -322,7 +319,7 @@
 #services article:first-child .service-icon { background: var(--color-accent); color: white; }
 #services article > p { letter-spacing: -.015em; }
 #services .button { justify-content: space-between; }
-#services summary:hover, footer summary:hover { color: var(--color-accent); }
+#services summary:hover { color: var(--color-accent); }
 .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
 .tags > span {
   border-radius: .4rem;
@@ -339,7 +336,6 @@
   outline: 3px solid #21674730;
   outline-offset: 0;
 }
-footer { background: var(--color-canvas); }
 
 @media (min-width: 64rem) {
   #services, #work { padding-top: 4.75rem; }
@@ -480,8 +476,6 @@ footer { background: var(--color-canvas); }
     min-height: var(--media-height);
   }
   .featured-art { height: auto; }
-  footer nav { border-block: 1px solid var(--color-line); }
-  footer summary { width: 100%; justify-content: space-between; }
 }
 
 .project-meta {
@@ -527,4 +521,28 @@ footer { background: var(--color-canvas); }
   .copy-toast {
     animation: toast-enter 240ms var(--ease-settle) both;
   }
+}
+
+.site-footer {
+  --mint: #a9e6bd;
+  background: #112e26;
+  color: var(--color-canvas);
+  padding-block: clamp(2.5rem, 5vw, 5rem) calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+.site-footer .brand { font-size: clamp(2rem, 4.4vw, 4rem); gap: .28em; line-height: 1; }
+.site-footer .brand::before { background: var(--mint); width: .97em; }
+.site-footer :focus-visible { outline-color: var(--mint); }
+.site-footer :is(a, button, summary):hover { color: var(--mint); }
+.site-footer summary { color: var(--mint); }
+.site-footer summary::after {
+  content: '+';
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+.site-footer [open] summary::after { content: '−'; }
+
+@media (min-width: 48rem) {
+  .site-footer { padding-bottom: 4rem; }
+  .site-footer nav { border-left: 1px solid #ffffff26; padding-left: 3vw; }
 }

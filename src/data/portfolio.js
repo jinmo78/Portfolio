@@ -20,7 +20,6 @@ export const site = {
 export const navItems = [
   { id: 'services', label: '서비스' },
   { id: 'work', label: '작업' },
-  { id: 'about', label: '경력' },
   { id: 'contact', label: '문의하기' },
 ]
 

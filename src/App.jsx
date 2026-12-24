@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Header from './components/Header'
@@ -46,7 +45,6 @@ export default function App() {
         <Hero onInquire={setInquiryType} />
         <Services onInquire={setInquiryType} />
         <Work />
-        <About />
         <Contact type={inquiryType} onTypeChange={setInquiryType} copyEmail={copy} copyLabel={label} />
       </main>
       <Footer copyEmail={copy} copyLabel={label} />
