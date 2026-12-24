@@ -1,35 +1,35 @@
-import { useState } from 'react'
-import { experience, featured, inquiryTypes, site } from '../data/portfolio'
-import MediaSlot from './MediaSlot'
+import { inquiryTypes, site } from '../data/portfolio'
 import Icon from './Icon'
 
 const ctaClass = { primary: 'button-primary', secondary: 'button-secondary', text: 'button-text' }
-const apps = featured.filter(project => project.frame === 'phone')
 
-function Showcase() {
-  const [index, setIndex] = useState(0)
-  const project = apps[index]
-  const move = direction => setIndex(current => (current + direction + apps.length) % apps.length)
+const monthlyWork = [
+  ['예약 화면 오류 수정', '완료'],
+  ['데이터 백업 확인', '완료'],
+  ['보안 인증서 갱신', '완료'],
+  ['주문 목록 속도 개선', '진행 중'],
+]
 
+function MonthlyBoard() {
   return (
-    <figure className="showcase" aria-label="출시한 앱 미리보기">
-      <a className="showcase-stage" href={`#work-${project.id}`} aria-label={`${project.title} 작업 자세히 보기`}>
-        <div key={project.id} className="showcase-pair">
-          {project.shots.map(shot => <MediaSlot key={shot.src} {...shot} eager />)}
-        </div>
-      </a>
-      <figcaption className="flex items-center justify-center gap-1.5">
-        <button type="button" onClick={() => move(-1)} aria-label="이전 앱" className="showcase-control">
-          <Icon name="arrow" className="size-4 rotate-180" />
-        </button>
-        <a href={`#work-${project.id}`} aria-live="polite" aria-atomic="true" className="flex min-h-12 items-center gap-2 text-sm hover:text-accent">
-          <strong>{project.title}</strong>
-          <span className="text-muted">{project.kind}</span>
-        </a>
-        <button type="button" onClick={() => move(1)} aria-label="다음 앱" className="showcase-control">
-          <Icon name="arrow" className="size-4" />
-        </button>
-      </figcaption>
+    <figure className="hero-stage">
+      <div className="w-full max-w-md rounded-3xl border border-line bg-white p-6 shadow-[0_2px_4px_#15244d14,0_24px_40px_-20px_#15244d42] sm:p-8">
+        <figcaption className="flex items-center justify-between gap-3">
+          <strong className="text-xl">이번 달 작업</strong>
+          <span className="rounded-full bg-paper px-3 py-1 text-sm text-muted">예시</span>
+        </figcaption>
+        <ul className="mt-4 divide-y divide-line">
+          {monthlyWork.map(([name, status]) => (
+            <li key={name} className="flex items-center justify-between gap-3 py-3.5">
+              {name}
+              <span className={`inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold ${status === '완료' ? 'text-muted' : 'text-accent'}`}>
+                {status === '완료' && <Icon name="check" className="size-4" />}
+                {status}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </figure>
   )
 }
@@ -41,7 +41,9 @@ export default function Hero({ onInquire }) {
         <div>
           <p className="studio-label" lang="en">{site.positioning}</p>
           <h1 className="hero-title">
-            안녕하세요. <span className="block">개발자 <span className="text-accent">{site.name}</span>입니다.</span>
+            {site.headline.map(line => (
+              <span key={line} className="block last:text-accent">{line}{' '}</span>
+            ))}
           </h1>
           <p className="hero-intro">
             {site.intro.map(sentence => (
@@ -58,20 +60,7 @@ export default function Hero({ onInquire }) {
             ))}
           </nav>
         </div>
-        <Showcase />
-      </div>
-      <div className="border-y border-line bg-paper">
-        <ul aria-label="주요 경력과 전문 분야" className="shell experience">
-          {experience.map(({ icon, title, detail }) => (
-            <li key={icon}>
-              <Icon name={icon} className="size-6 text-accent" />
-              <div>
-                <p className="text-lg font-bold tracking-tight">{title}</p>
-                <p className="text-sm text-muted">{detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <MonthlyBoard />
       </div>
     </section>
   )

@@ -43,7 +43,7 @@ const tables = [
   { name: '입출고', fields: ['상품 번호', '변동 수량'], x: 12, y: 166 },
 ]
 
-export function BackendVisual() {
+function SystemVisual() {
   return (
     <svg viewBox="0 0 424 282" className="mx-auto w-full max-w-[25rem]" role="img" aria-label="거래처, 주문, 상품, 입출고 테이블이 연결된 DB 구조 예시">
       {tables.map(({ name, fields, x, y, active }) => (
@@ -74,10 +74,32 @@ export function BackendVisual() {
   )
 }
 
+function HomepageVisual() {
+  return (
+    <div className="mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-line bg-white text-xs shadow-card">
+      <div className="flex gap-1.5 border-b border-line bg-paper px-3 py-2">
+        {[0, 1, 2].map(dot => <span key={dot} className="size-1.5 rounded-full bg-[#c3cad6]" />)}
+      </div>
+      <div className="flex items-center justify-between px-4 py-2.5">
+        <p className="font-bold">우리 가게</p>
+        <p className="flex gap-3 text-muted"><span>소개</span><span>메뉴</span><span>오시는 길</span></p>
+      </div>
+      <div className="bg-[#eaf0ff] px-4 py-6">
+        <p className="text-base font-bold">매일 아침 굽는 빵</p>
+        <p className="mt-2 inline-block rounded-md bg-accent px-3 py-1.5 font-semibold text-white">예약하기</p>
+      </div>
+      <div className="grid grid-cols-3 gap-2 p-3">
+        {[0, 1, 2].map(item => <span key={item} className="h-9 rounded-md bg-line" />)}
+      </div>
+    </div>
+  )
+}
+
 const visuals = {
+  homepage: { Visual: HomepageVisual, tint: '#e5edfd', label: '매장 홈페이지 화면 예시' },
   agent: { Visual: AgentVisual, tint: '#e5edfd', label: '문서를 근거로 답하고 다음 작업을 제안하는 AI 화면 예시' },
   app: { Visual: AppVisual, tint: '#e4eae7' },
-  backend: { Visual: BackendVisual, tint: '#e2e9f9' },
+  system: { Visual: SystemVisual, tint: '#e2e9f9' },
 }
 
 export default function ServiceVisual({ service }) {

@@ -1,10 +1,10 @@
 # 프로젝트 문서
 
-John.K 1인 AI·프로덕트 스튜디오 웹사이트의 구조, 디자인, 콘텐츠 관리 방법입니다.
+JOHN.K 웹사이트의 구조, 디자인, 콘텐츠 관리 방법입니다.
 
 | 항목 | 내용 |
 |------|------|
-| **대상** | 외주·협업을 검토하는 클라이언트 |
+| **대상** | 서비스를 관리할 담당자가 없거나 개발을 맡기려는 클라이언트 |
 | **기술** | React 19, Vite 8, Tailwind CSS 4, Pretendard |
 | **배포** | GitHub Pages (GitHub Actions 자동 배포) |
 | **주소** | https://johnk.co.kr/ |
@@ -17,7 +17,7 @@ src/
 ├── entry-server.jsx          # 빌드할 때 본문을 HTML로 만드는 진입점
 ├── hooks/useCopyText.js       # 이메일·문의 내용 복사
 ├── components/
-│   ├── Header, Hero, Services, Work, About, Contact, Footer
+│   ├── Header, Hero, Services, Work, Contact, Footer
 │   ├── InquiryForm.jsx        # 상황 카드와 유형별 문의 양식 (메일 앱으로 전송)
 │   ├── FeaturedProject.jsx    # 대표 프로젝트 카드 (Bento Grid)
 │   ├── Archive.jsx            # 접힌 프로젝트 목록
@@ -50,7 +50,9 @@ src/
 
 - **대표 프로젝트** `featured`: 문제, 기술, 링크, 화면. 카드 크기는 `FeaturedProject.jsx`의 `layouts`에서 `id`로 정합니다.
 - **나머지 프로젝트** `archive`: `href`가 없으면 링크 없이 표시됩니다.
-- **경력** `about.career`
+- **서비스** `services`: 그림은 `ServiceVisual.jsx`에서 `id`로 연결합니다.
+
+경력과 연차는 사이트에 싣지 않습니다. 언어나 DB 이름도 서비스 설명에 쓰지 않습니다. 저가 제작과 겨루지 않도록 유지보수를 맨 앞에 두고, 신규 개발은 그 아래에 둡니다.
 
 ### 화면 이미지 넣기
 
