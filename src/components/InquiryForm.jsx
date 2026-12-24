@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { contact, inquiryTypes, site } from '../data/portfolio'
+import { inquiryTypes, site } from '../data/portfolio'
 import useCopyText from '../hooks/useCopyText'
 
 const inputClass =
@@ -85,15 +85,14 @@ function SentNotice({ inquiry }) {
   })
 
   return (
-    <div className="mt-5 rounded-2xl border border-accent/20 bg-accent/5 p-4 sm:p-5 leading-relaxed">
-      <p role="status">
-        <strong>메일 앱에서 보내기를 눌러야 문의가 전달됩니다.</strong> 메일 앱이 열리지 않았다면 내용을 복사해{' '}
-        <span className="break-all">{site.email}</span>로 보내 주세요.
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/20 bg-accent/5 p-4 sm:p-5 leading-relaxed">
+      <p role="status" className="font-semibold">
+        메일을 전송하면 접수됩니다.
       </p>
       <button
         type="button"
         onClick={copy}
-        className="button button-secondary mt-3"
+        className="button button-secondary"
       >
         <span aria-live="polite">{label}</span>
       </button>
@@ -175,7 +174,7 @@ export default function InquiryForm({ type, onTypeChange }) {
 
       {selected && (
         <div ref={detailsRef} id="inquiry-details" className="mt-8 scroll-mt-20 border-t border-line pt-7">
-          <h3 className="text-xl font-bold sm:text-2xl">{selected.title} 문의</h3>
+          <h3 className="text-xl font-bold sm:text-2xl">문의 내용</h3>
           <div className="mt-6 grid gap-6">
             <div className="grid gap-6 sm:grid-cols-2">
               <label className="block">
@@ -199,9 +198,6 @@ export default function InquiryForm({ type, onTypeChange }) {
           >
             메일로 문의 보내기
           </button>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted">
-            작성한 내용이 채워진 메일이 열립니다. {contact.reply}
-          </p>
           {inquiry && <SentNotice inquiry={inquiry} />}
         </div>
       )}

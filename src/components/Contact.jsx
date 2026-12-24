@@ -10,7 +10,7 @@ export default function Contact({ type, onTypeChange, copyEmail, copyLabel }) {
         <InquiryForm type={type} onTypeChange={onTypeChange} />
         <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-6">
           <p className="text-muted">
-            메일로 바로 보내셔도 됩니다. <strong className="font-semibold break-all text-ink">{site.email}</strong>
+            이메일 문의 <strong className="ml-2 font-semibold break-all text-ink">{site.email}</strong>
           </p>
           <button type="button" onClick={copyEmail} className="button button-secondary min-w-30">
             {copyLabel}
