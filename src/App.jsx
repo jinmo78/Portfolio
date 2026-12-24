@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -17,19 +17,39 @@ export default function App() {
   })
   const [inquiryType, setInquiryType] = useState('')
 
+  // 개발 서버에서는 브라우저가 처음 해시를 찾을 때 본문이 아직 비어 있습니다.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (!target || window.scrollY > 0) return
+    const frame = requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('entered')
+        observer.unobserve(entry.target)
+      }
+    })
+    document.querySelectorAll('.section-space').forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
+      <a className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:bg-white focus:p-3" href="#top">본문으로 이동</a>
       <Header />
       <main>
         <Hero onInquire={setInquiryType} />
-        <Services />
+        <Services onInquire={setInquiryType} />
         <Work />
         <About />
-      </main>
-      <div id="closing">
         <Contact type={inquiryType} onTypeChange={setInquiryType} copyEmail={copy} copyLabel={label} />
-        <Footer />
-      </div>
+      </main>
+      <Footer />
       <MobileActionBar copyEmail={copy} copyLabel={label} />
       <div role="status" aria-atomic="true" className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--mobile-bar-space)+0.75rem)] z-50 flex justify-center md:bottom-6">
         {message && (

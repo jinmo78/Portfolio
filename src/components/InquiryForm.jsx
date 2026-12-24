@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import Icon from './Icon'
 import { inquiryTypes, site } from '../data/portfolio'
 import useCopyText from '../hooks/useCopyText'
 
@@ -27,7 +28,7 @@ function Field({ field }) {
           {options.map((option) => (
             <label
               key={option}
-              className="flex min-h-11 cursor-pointer items-center rounded-full border border-[#858d9b] bg-white px-4 text-[15px] has-checked:border-accent has-checked:bg-accent has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+              className="flex min-h-12 cursor-pointer items-center rounded-xl border border-[#929db0] bg-white px-4 text-[15px] has-checked:border-accent has-checked:bg-accent has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
             >
               <input type="checkbox" name={name} value={option} className="sr-only" />
               {option}
@@ -92,7 +93,7 @@ function SentNotice({ inquiry }) {
       <button
         type="button"
         onClick={copy}
-        className="button button-secondary"
+        className="button button-secondary w-full md:w-auto"
       >
         <span aria-live="polite">{label}</span>
       </button>
@@ -100,12 +101,12 @@ function SentNotice({ inquiry }) {
   )
 }
 
-function TypeCard({ option, selected, onSelect, className = '' }) {
+function TypeCard({ option, selected, onSelect }) {
   return (
     <label
-      className={`block cursor-pointer rounded-2xl border p-5 transition-colors motion-reduce:transition-none has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent sm:p-6 ${
-        selected ? 'border-accent bg-accent/5 ring-1 ring-accent' : 'border-line bg-paper hover:border-accent/40'
-      } ${className}`}
+      className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors motion-reduce:transition-none has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent lg:p-5 ${
+        selected ? 'border-accent bg-[#edf3ff] ring-1 ring-inset ring-accent' : 'border-line bg-white hover:border-accent/45'
+      }`}
     >
       <input
         type="radio"
@@ -113,22 +114,12 @@ function TypeCard({ option, selected, onSelect, className = '' }) {
         value={option.id}
         checked={selected}
         onChange={() => onSelect(option.id)}
-        className="sr-only"
+        className="mt-1 size-5 shrink-0 cursor-pointer accent-accent"
       />
-      <span className="flex items-baseline justify-between gap-4">
-        <span className="text-xl font-bold">{option.title}</span>
-        <span className={`shrink-0 text-[15px] font-semibold ${selected ? 'text-accent' : 'text-muted'}`}>
-          {selected ? '선택함' : '선택'}
-        </span>
+      <span>
+        <span className="block text-lg leading-snug font-bold">{option.title}</span>
+        <span className="mt-1 block text-[15px] text-muted">{option.summary}</span>
       </span>
-      <span className="mt-1 block text-muted">{option.summary}</span>
-      {option.situations.length > 0 && (
-        <span className="mt-5 grid gap-2.5 leading-relaxed">
-          {option.situations.map((situation) => (
-            <span key={situation}>“{situation}”</span>
-          ))}
-        </span>
-      )}
     </label>
   )
 }
@@ -145,38 +136,49 @@ export default function InquiryForm({ type, onTypeChange }) {
 
   // 카드를 누르면 입력칸이 보이는 곳까지 내려갑니다. 키보드로 고를 때는 움직이지 않습니다.
   const revealDetails = (event) => {
-    if (event.detail > 0) requestAnimationFrame(() => detailsRef.current?.scrollIntoView({ block: 'start' }))
+    if (event.detail > 0 && event.target.closest('label')) {
+      requestAnimationFrame(() => detailsRef.current?.scrollIntoView({ block: 'start' }))
+    }
   }
 
   const submit = (event) => {
     event.preventDefault()
     const next = buildInquiry(event.currentTarget, selected)
-    setInquiry(next)
+    setInquiry({ ...next, type })
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(next.subject)}&body=${encodeURIComponent(next.body)}`
   }
 
   return (
-    <form onSubmit={submit} onChange={() => setInquiry(null)}>
+    <form className="mt-7" onSubmit={submit} onChange={() => setInquiry(null)}>
       <fieldset onClick={revealDetails}>
         <legend className="sr-only">문의 유형</legend>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-3">
           {inquiryTypes.map((option) => (
             <TypeCard
               key={option.id}
               option={option}
               selected={option.id === type}
               onSelect={select}
-              className={option.situations.length ? '' : 'md:col-span-2'}
             />
           ))}
         </div>
       </fieldset>
 
       {selected && (
-        <div ref={detailsRef} id="inquiry-details" className="mt-8 scroll-mt-20 border-t border-line pt-7">
+        <div ref={detailsRef} id="inquiry-details" className="mt-4 rounded-2xl border border-line bg-white p-5 shadow-card md:p-8">
           <h3 className="text-xl font-bold sm:text-2xl">문의 내용</h3>
-          <div className="mt-6 grid gap-6">
-            <div className="grid gap-6 sm:grid-cols-2">
+          {selected.situations.length > 0 && (
+            <details className="mt-1 text-[15px] text-muted" key={selected.id}>
+              <summary className="inline-flex min-h-12 cursor-pointer items-center gap-2 text-accent">
+                <Icon name="help" className="size-4" /> 문의 예시 보기
+              </summary>
+              <ul className="grid gap-1">
+                {selected.situations.map(situation => <li key={situation}>“{situation}”</li>)}
+              </ul>
+            </details>
+          )}
+          <div className="mt-4 grid gap-6">
+            <div className="grid gap-6 md:grid-cols-2">
               <label className="block">
                 <Label required>이름 / 회사명</Label>
                 <input name="name" required maxLength={80} autoComplete="name" placeholder="홍길동 / OO커머스" className={inputClass} />
@@ -194,11 +196,12 @@ export default function InquiryForm({ type, onTypeChange }) {
           </div>
           <button
             type="submit"
-            className="button button-primary mt-8 w-full sm:w-auto"
+            className="button button-primary mt-7 w-full md:w-auto"
           >
             메일로 문의 보내기
+            <Icon name="arrow" className="action-arrow size-4" />
           </button>
-          {inquiry && <SentNotice inquiry={inquiry} />}
+          {inquiry?.type === type && <SentNotice inquiry={inquiry} />}
         </div>
       )}
     </form>

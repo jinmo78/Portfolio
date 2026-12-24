@@ -2,7 +2,7 @@ import MediaSlot from './MediaSlot'
 
 function AgentVisual() {
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-3 rounded-2xl border border-line bg-white p-3.5 text-sm shadow-card sm:p-5 sm:text-[15px]">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-3 rounded-2xl border border-line bg-white p-2.5 text-sm shadow-card">
       <p className="ml-auto max-w-[94%] rounded-2xl rounded-br-sm bg-accent px-3.5 py-2 text-white">
         반품은 언제까지 받을 수 있어?
       </p>
@@ -43,7 +43,7 @@ const tables = [
   { name: '입출고', fields: ['상품 번호', '변동 수량'], x: 12, y: 166 },
 ]
 
-function BackendVisual() {
+export function BackendVisual() {
   return (
     <svg viewBox="0 0 424 282" className="mx-auto w-full max-w-[25rem]" role="img" aria-label="거래처, 주문, 상품, 입출고 테이블이 연결된 DB 구조 예시">
       {tables.map(({ name, fields, x, y, active }) => (
@@ -87,7 +87,7 @@ export default function ServiceVisual({ service }) {
     <div
       role={label ? 'group' : undefined}
       aria-label={label}
-      className="service-visual grid min-w-0 items-center rounded-2xl border border-line p-3.5 sm:min-h-[19rem] sm:p-6"
+      className="service-visual grid min-w-0 items-center rounded-2xl border border-line p-2"
       style={{ '--visual-tint': tint }}
     >
       <Visual shots={service.shots} />

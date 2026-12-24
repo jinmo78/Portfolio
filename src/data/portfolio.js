@@ -6,17 +6,17 @@ import scrapOcr from '../assets/shots/scrap-ocr.webp'
 import insquareLogin from '../assets/shots/insquare-login.webp'
 import insquareRoom from '../assets/shots/insquare-room.webp'
 
-const appPage = 'https://my-app-policies-blond.vercel.app/ko/apps'
+export const appCatalog = 'https://my-app-policies-blond.vercel.app/ko'
+const appPage = `${appCatalog}/apps`
 
 export const site = {
-  name: 'John.K',
+  name: 'JOHN.K',
+  positioning: 'Independent AI & Product Studio',
   email: 'ilovejs97@gmail.com',
-  // 줄이 바뀌어도 되는 단위로 나눕니다.
-  headline: ['AI 기능부터', '앱 출시, 서버까지', '한 사람이 맡습니다.'],
-  // 문장마다 한 줄씩 표시합니다.
   intro: [
-    '22년 경력 개발자가 운영하는 1인 AI\u2060·\u2060프로덕트 스튜디오입니다.',
-    '상담부터 설계, 개발, 출시까지 모두 담당합니다.',
+    '웹 서비스를 개발하고 서버를 운영한 지 22년이 됐습니다.',
+    '지금은 모바일 앱과 AI 업무 도구도 만듭니다.',
+    '첫 상담부터 출시 후 관리까지 제가 직접 맡습니다.',
   ],
   profileImage,
 }
@@ -25,56 +25,64 @@ export const navItems = [
   { id: 'services', label: '서비스' },
   { id: 'work', label: '작업' },
   { id: 'about', label: '소개' },
+  { id: 'contact', label: '문의하기' },
 ]
 
-// 가운데(세 번째) 화면이 가장 앞에 보입니다. 모바일에서는 가운데 세 개만 표시됩니다.
-export const heroShots = [
-  { src: scrapOcr, alt: '나의 스크랩 앱의 메모 등록 화면' },
-  { src: insquareLogin, alt: 'INSQUARE 앱의 로그인 화면' },
-  { src: scrapFolders, alt: '나의 스크랩 앱의 폴더 목록 화면' },
-  { src: lumiScene, alt: '루미 앱의 캐릭터 대화 화면' },
-  { src: insquareRoom, alt: 'INSQUARE 앱의 사진 공유 방 화면' },
+export const experience = [
+  { icon: 'history', title: '22년 개발 경력', detail: '2004년부터 웹·기업 시스템 구축' },
+  { icon: 'spark', title: 'AI & Automation', detail: 'AI Agent · RAG · 업무 자동화' },
+  { icon: 'mobile', title: 'iOS & Android', detail: 'Flutter 앱 개발과 스토어 출시' },
+  { icon: 'server', title: 'Backend & Infra', detail: 'PHP · DB · Linux 서버 운영' },
 ]
 
 export const services = [
   {
+    id: 'backend',
+    icon: 'server',
+    title: '웹 서비스 유지보수',
+    description: '기존 개발자가 떠난 뒤에도 서비스를 계속 운영할 수 있도록 코드와 서버를 인수합니다. 장애가 잦거나 느린 부분부터 원인을 찾아 고칩니다.',
+    scope: ['웹 서비스 유지보수와 장애 대응', 'ASP·PHP 레거시 정비와 이전', 'DB·서버 성능 개선', 'Linux·Windows 서버 운영'],
+    tech: 'PHP, Node.js, MariaDB, MS-SQL, Oracle',
+    related: '기업·미디어 서비스 구축',
+    project: 'enterprise',
+    inquiry: 'monthly',
+    action: '유지보수 상담',
+  },
+  {
     id: 'agent',
-    title: 'AI Agent·RAG 구축',
-    description:
-      '회사 자료를 찾아 답하는 AI와 반복 업무를 줄여 주는 자동화를 만듭니다. 지금 쓰시는 업무 도구에도 연결해 드립니다.',
-    scope: ['대화형 AI 에이전트', '사내 문서 검색(RAG)', '반복 업무 자동화'],
+    icon: 'spark',
+    title: 'AI Agent·업무 자동화',
+    description: '직원이 매번 규정을 찾아 답하거나 영수증을 보고 금액을 입력하는 일을 줄입니다. 사내 문서 검색과 데이터 추출 기능을 지금 쓰는 업무 도구에 연결합니다.',
+    scope: ['사내 문서 검색(RAG)', '대화형 AI 에이전트 개발', '반복 업무 자동화', '기존 업무 도구와 API 연동'],
     tech: 'Python, FastAPI, LangGraph, OpenAI, n8n',
-    related: '루미, 블로그·영상 제작 자동화',
+    related: 'PDF OCR 웹앱',
+    project: 'pdf-ocr',
+    inquiry: 'project',
+    action: 'AI 자동화 견적',
   },
   {
     id: 'app',
-    title: '크로스플랫폼 앱 MVP 출시',
+    icon: 'mobile',
+    title: '웹·모바일 앱 개발과 출시',
+    description: '아이디어나 시제품을 보고 첫 출시에 꼭 필요한 기능을 함께 정합니다. 화면을 설계하고 로그인과 데이터 저장 기능을 붙여 웹에 배포하거나 앱스토어에 등록합니다.',
+    scope: ['Flutter 기반 iOS·Android 앱 개발', '웹 서비스 기획과 개발', 'API·백엔드 구축과 소셜 로그인', '스토어 등록과 심사 대응'],
+    tech: 'Flutter, Next.js, Firebase, Supabase',
+    related: '루미',
+    project: 'lumi',
+    inquiry: 'project',
+    action: '앱·웹 개발 견적',
     shots: [
       { src: insquareLogin, alt: 'INSQUARE의 소셜 로그인 화면' },
       { src: scrapOcr, alt: '나의 스크랩의 메모 등록 화면' },
     ],
-    description:
-      'iOS와 Android 앱을 한 번에 개발합니다. 화면 설계부터 스토어 심사, 출시까지 해 드립니다.',
-    scope: ['iOS·Android 동시 개발', '소셜 로그인과 데이터 연동', '스토어 등록과 심사 대응'],
-    tech: 'Flutter, Next.js, Firebase, Supabase',
-    related: '루미, 나의 스크랩, INSQUARE',
-  },
-  {
-    id: 'backend',
-    title: '백엔드·DB 아키텍처 고도화',
-    description:
-      '운영 중인 시스템에서 느린 쿼리와 오래된 구조를 찾아 급한 것부터 고칩니다.',
-    scope: ['DB 구조와 쿼리 개선', 'ASP·PHP 레거시 정비와 이전', 'Linux·Windows 서버 운영'],
-    tech: 'PHP, Node.js, MariaDB, MS-SQL, Oracle',
-    related: '금손95 재고관리, 기업·미디어 사이트 구축',
   },
 ]
 
-// shots를 비우고 wireframe만 두면 와이어프레임이 대신 표시됩니다.
 export const featured = [
   {
     id: 'lumi',
     title: '루미',
+    role: '앱 설계·개발, AI 대화 서버 구축, 양대 스토어 출시',
     kind: 'AI 캐릭터 대화 앱',
     problem:
       'AI 캐릭터와 대화하다 보면 앞에서 한 얘기를 잊어버리거나, 다음에 할 말이 막힐 때가 많습니다. 그래서 지난 대화를 기억하고 다음에 할 말도 추천하게 만들었습니다.',
@@ -84,21 +92,26 @@ export const featured = [
       { src: lumiScene, alt: '루미에서 캐릭터와 대화하는 화면' },
       { src: lumiHome, alt: '루미의 이야기 목록 화면' },
     ],
+    detail: `${appPage}/lumi`,
     links: [
       { label: 'App Store', href: 'https://apps.apple.com/kr/app/id6794529020' },
       { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.jinmo78.lumi' },
-      { label: '앱 소개', href: `${appPage}/lumi` },
     ],
   },
   {
     id: 'scrap',
     title: '나의 스크랩',
+    role: '앱 개발, 기기 내 OCR·검색 구현, 양대 스토어 출시',
     kind: '온디바이스 OCR 스크랩 앱',
     problem:
       '링크나 캡처를 저장해 놓고 나중에 못 찾는 일이 많습니다. 그래서 폴더로 정리하고 검색할 수 있게 했습니다. 사진 속 글자 인식은 서버를 거치지 않고 휴대폰에서 처리합니다.',
     tech: 'Flutter, SQLite, 온디바이스 OCR',
     frame: 'phone',
-    shots: [{ src: scrapOcr, alt: '사진 속 글자를 읽어 메모로 저장하는 화면' }],
+    shots: [
+      { src: scrapFolders, alt: '나의 스크랩 앱의 폴더 목록 화면' },
+      { src: scrapOcr, alt: '사진 속 글자를 읽어 메모로 저장하는 화면' },
+    ],
+    detail: `${appPage}/my-scrap`,
     links: [
       {
         label: 'App Store',
@@ -108,12 +121,12 @@ export const featured = [
         label: 'Google Play',
         href: 'https://play.google.com/store/apps/details?id=com.jinmo.myscrap&hl=ko',
       },
-      { label: '앱 소개', href: `${appPage}/my-scrap` },
     ],
   },
   {
     id: 'pdf-ocr',
     title: 'PDF OCR 웹앱',
+    role: '웹 화면 개발, 문서 인식 서버와 API 구축',
     kind: '영수증 자동 정리',
     problem:
       '영수증을 보고 일일이 입력하던 상품명과 금액을 자동으로 뽑아 줍니다. 메모리를 많이 쓰는 OCR은 별도 서버에서 돌립니다.',
@@ -127,15 +140,19 @@ export const featured = [
   {
     id: 'insquare',
     title: 'INSQUARE',
+    role: '앱 개발, 로그인·초대 기능 구현, App Store 출시',
     kind: '초대로만 입장하는 사진 공유 앱',
     problem:
       '가까운 사람끼리만 사진을 공유할 앱이 마땅치 않았습니다. 그래서 공개 피드를 없애고, 초대 코드나 QR을 받은 사람만 들어올 수 있게 했습니다.',
     tech: 'Flutter, Firebase, Google·Apple·카카오 로그인',
     frame: 'phone',
-    shots: [{ src: insquareRoom, alt: 'INSQUARE의 사진 공유 방 화면' }],
+    shots: [
+      { src: insquareRoom, alt: 'INSQUARE의 사진 공유 방 화면' },
+      { src: insquareLogin, alt: 'INSQUARE의 소셜 로그인 화면' },
+    ],
+    detail: `${appPage}/insquare`,
     links: [
       { label: 'App Store', href: 'https://apps.apple.com/kr/app/insquare/id6771190865' },
-      { label: '앱 소개', href: `${appPage}/insquare` },
     ],
   },
 ]
@@ -154,12 +171,12 @@ export const archive = [
     group: '웹·앱',
     items: [
       { title: '금손95 재고관리', summary: '의료기기 재고, 입출고, 주문, 거래처를 관리하는 시스템' },
-      { title: '정산 계산기', summary: '모임 지출을 나눠 계산하고 계좌로 안내하는 웹앱', href: 'https://jeongsan-calculator.vercel.app' },
+      { title: '정산 계산기', summary: '모임 지출을 나눠 계산하고 계좌로 안내하는 웹앱', href: 'https://jeongsan-calculator.vercel.app', detail: `${appPage}/jeongsan-calculator` },
       { title: 'HealthCoach', summary: '목표 날짜에 맞춰 식단과 운동을 관리하는 개인용 앱' },
       { title: '능곡5구역 재개발', summary: '공개 자료로 정리한 재개발 정보 사이트', href: 'https://n5.johnk.co.kr/' },
       { title: '내 주식 현황', summary: '국내·미국 보유 주식을 한눈에 보는 모바일 웹앱', href: 'https://jinmo78.github.io/my-stocks/' },
       { title: '운동 기록', summary: '큰 버튼으로 쉽게 쓰는 운동 시간·거리 기록 웹앱', href: 'https://jinmo78.github.io/exercise-log/' },
-      { title: '앱 소개·약관', summary: '출시한 앱의 소개와 약관을 모은 사이트', href: 'https://my-app-policies-blond.vercel.app/ko' },
+      { title: '앱 소개·약관', summary: '출시한 앱의 소개와 약관을 모은 사이트', href: appCatalog },
     ],
   },
   {
@@ -168,15 +185,15 @@ export const archive = [
       { title: '삼국지: 무장편성록', summary: '장수로 부대를 짜는 덱빌딩 전략 웹게임', href: 'https://jinmo78.github.io/ThreeKingdoms/' },
       { title: 'Marble Runner 3D', summary: '기울기로 조종하는 3D 볼 롤러 웹게임', href: 'https://jinmo78.github.io/marble-runner-3d/' },
       { title: 'Stat Eleven', summary: '경기를 1분 단위로 계산하는 축구 매니지먼트', href: 'https://jinmo78.github.io/StatEleven/' },
-      { title: '우리말 달인', summary: '맞춤법과 어휘로 겨루는 실시간 퀴즈 게임' },
-      { title: '1941 Galaxy', summary: '한 손으로 즐기는 종스크롤 슈팅 게임', href: `${appPage}/shooter-1941` },
+      { title: '우리말 달인', summary: '맞춤법과 어휘로 겨루는 실시간 퀴즈 게임', detail: `${appPage}/woorimal-dalin` },
+      { title: '1941 Galaxy', summary: '한 손으로 즐기는 종스크롤 슈팅 게임', detail: `${appPage}/shooter-1941` },
     ],
   },
 ]
 
 export const about = {
   title: '2004년부터 웹을 만들어 왔습니다.',
-  body: '쇼핑몰과 교육 사이트로 시작해 대기업 홈페이지와 미디어 플랫폼을 만들었습니다. 요즘은 AI 서비스와 앱을 만들어 출시하고 운영합니다.',
+  body: '쇼핑몰과 교육 사이트로 시작해 대기업 홈페이지와 미디어 플랫폼을 만들었습니다. 직접 서버와 데이터베이스를 운영하며 배운 점을 지금의 AI 서비스와 앱 개발에도 적용합니다. 출시한 뒤에 누가, 어떻게 관리할지까지 설계할 때 함께 생각합니다.',
   career: [
     {
       period: '2020–2026',
@@ -211,7 +228,7 @@ export const contact = {
 export const inquiryTypes = [
   {
     id: 'monthly',
-    cta: '운영·유지보수 월간 파트너 상담',
+    cta: '운영·유지보수 상담',
     ctaStyle: 'primary',
     title: '월간 관리',
     summary: '운영 중인 서비스를 맡기고 싶을 때',

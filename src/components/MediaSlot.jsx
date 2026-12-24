@@ -73,7 +73,7 @@ export default function MediaSlot({ frame = 'phone', src, alt = '', wireframe = 
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
-      className="h-full w-full object-contain object-top"
+      className="h-full w-full object-cover object-top"
     />
   ) : (
     <div aria-hidden="true" className="h-full">

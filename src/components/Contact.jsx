@@ -1,18 +1,21 @@
 import { contact, site } from '../data/portfolio'
+import Icon from './Icon'
 import InquiryForm from './InquiryForm'
 
 export default function Contact({ type, onTypeChange, copyEmail, copyLabel }) {
   return (
-    <section id="contact" className="shell pb-10 sm:pb-16">
-      <div className="rounded-3xl border border-line bg-white p-5 shadow-card sm:p-9 lg:p-11">
-        <h2 className="section-title">{contact.title}</h2>
-        <p className="mt-4 mb-7 text-[17px] leading-[1.65] text-muted sm:mb-9">{contact.description}</p>
+    <section id="contact" className="section-space border-y border-line bg-paper">
+      <div className="shell">
+        <p className="studio-label" lang="en">Contact</p>
+        <h2 className="section-title mt-3">{contact.title}</h2>
+        <p className="mt-3 text-[17px] text-muted">{contact.description}</p>
         <InquiryForm type={type} onTypeChange={onTypeChange} />
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-6">
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
           <p className="text-muted">
-            이메일 문의 <strong className="ml-2 font-semibold break-all text-ink">{site.email}</strong>
+            이메일 문의 <a href={`mailto:${site.email}`} className="ml-1 inline-flex min-h-12 items-center font-semibold break-all text-ink hover:text-accent">{site.email}</a>
           </p>
-          <button type="button" onClick={copyEmail} className="button button-secondary min-w-30">
+          <button type="button" onClick={copyEmail} className="button button-secondary w-full md:w-auto">
+            <Icon name="copy" className="size-4" />
             {copyLabel}
           </button>
         </div>

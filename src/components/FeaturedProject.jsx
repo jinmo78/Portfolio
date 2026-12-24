@@ -1,28 +1,26 @@
 import ExternalLink from './ExternalLink'
+import Icon from './Icon'
 import MediaSlot from './MediaSlot'
 
-const layouts = {
-  lumi: { span: 'lg:col-span-7', tint: '#ece5f8' },
-  scrap: { span: 'lg:col-span-5', tint: '#e7eefc' },
-  'pdf-ocr': { span: 'lg:col-span-5', tint: '#e6edf8' },
-  insquare: { span: 'lg:col-span-7', tint: '#e5eeeb' },
+const tints = {
+  lumi: '#f3e3d9',
+  scrap: '#d4e7de',
+  'pdf-ocr': '#dce6ff',
+  insquare: '#e6e0f3',
 }
 
 function Media({ project }) {
   const [main, second] = project.shots
-
   return (
-    <div className="featured-media grid place-items-center overflow-hidden border-b border-line" style={{ '--visual-tint': layouts[project.id].tint }}>
-      <div className="featured-art flex h-full items-center justify-center">
+    <div className="featured-media grid place-items-center overflow-hidden border-b border-line" style={{ '--visual-tint': tints[project.id] }}>
+      <div className="featured-art flex h-full items-center justify-center gap-[5%]">
         {project.frame === 'browser' ? (
-          <MediaSlot frame="browser" wireframe={project.wireframe} {...main} className="w-[90%] max-w-[19rem]" />
-        ) : second ? (
-          <>
-            <MediaSlot {...second} className="w-[31%] -rotate-7" />
-            <MediaSlot {...main} className="z-10 -ml-[3%] w-[35%] rotate-5" />
-          </>
+          <MediaSlot frame="browser" wireframe={project.wireframe} {...main} className="w-[88%]" />
         ) : (
-          <MediaSlot wireframe={project.wireframe} {...main} className="w-[33%]" />
+          <>
+            <MediaSlot {...main} className="w-[33%] -translate-y-[3%]" />
+            {second && <MediaSlot {...second} className="w-[33%] translate-y-[3%]" />}
+          </>
         )}
       </div>
     </div>
@@ -31,34 +29,32 @@ function Media({ project }) {
 
 export default function FeaturedProject({ project }) {
   return (
-    <article className={`grid grid-rows-[auto_1fr] overflow-hidden rounded-3xl border border-line bg-white shadow-card ${layouts[project.id].span}`}>
+    <article id={`work-${project.id}`} className="lift flex min-w-0 flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card">
       <Media project={project} />
-      <div className="flex flex-col p-5 sm:p-7">
-        <h3 className="text-2xl leading-[1.25] font-bold sm:text-[1.75rem]">{project.title}</h3>
-        <p className="mt-1 text-muted">{project.kind}</p>
-
-        <dl className="mt-5 grid gap-3.5">
-          <div>
-            <dt className="text-sm font-semibold">해결한 문제</dt>
-            <dd className="mt-0.5 text-muted">{project.problem}</dd>
-          </div>
-          <div>
-            <dt className="text-sm font-semibold">핵심 기술</dt>
-            <dd className="mt-0.5 text-muted">{project.tech}</dd>
-          </div>
+      <div className="flex flex-1 flex-col p-5 lg:p-7">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="text-[1.75rem] font-bold">{project.title}</h3>
+          <p className="font-medium text-muted">{project.kind}</p>
+        </div>
+        <p className="mt-4 text-muted">{project.problem}</p>
+        <dl className="project-meta">
+          <dt>담당 범위</dt><dd>{project.role}</dd>
+          <dt>핵심 기술</dt><dd>{project.tech}</dd>
         </dl>
-
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
-          {project.links.map((link) => (
-            <ExternalLink
-              key={link.label}
-              href={link.href}
-              className="inline-flex min-h-11 items-center rounded-full border border-line px-3.5 text-sm font-semibold text-accent-strong transition-colors hover:border-accent/30 hover:bg-paper motion-reduce:transition-none"
-            >
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-5">
+          {project.detail && (
+            <ExternalLink href={project.detail} className="button button-secondary w-full px-4 text-accent md:mr-auto md:w-auto">
+              <span className="sr-only">{project.title} </span>상세 보기
+              <Icon name="external" className="size-4" />
+            </ExternalLink>
+          )}
+          {project.links.map(link => (
+            <ExternalLink key={link.label} href={link.href} className="inline-flex min-h-12 items-center gap-1 text-sm font-semibold text-accent hover:underline">
               {link.label}
+              <Icon name="external" className="size-3.5" />
             </ExternalLink>
           ))}
-          {project.status && <p className="py-2 text-sm font-medium text-muted">{project.status}</p>}
+          {project.status && <p className="py-3 text-sm font-medium text-muted">{project.status}</p>}
         </div>
       </div>
     </article>

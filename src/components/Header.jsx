@@ -1,28 +1,88 @@
+import { useEffect, useRef, useState } from 'react'
 import { navItems, site } from '../data/portfolio'
+import Icon from './Icon'
+
+export function Brand() {
+  return (
+    <a href="#top" className="brand inline-flex min-h-12 items-center text-[23px] font-extrabold tracking-[-0.055em]">
+      {site.name}
+    </a>
+  )
+}
 
 export default function Header() {
+  const [active, setActive] = useState('')
+  const [open, setOpen] = useState(false)
+  const trigger = useRef(null)
+  const header = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const dismiss = event => {
+      if (!header.current.contains(event.target)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [open])
+
+  useEffect(() => {
+    const sections = navItems.map(({ id }) => document.getElementById(id))
+    const update = () => {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const current = sections.findLast(section => section.getBoundingClientRect().top <= 110)
+      setActive(atEnd ? 'contact' : current?.id ?? '')
+    }
+    const desktop = matchMedia('(min-width: 48rem)')
+    const close = () => setOpen(false)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    desktop.addEventListener('change', close)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      desktop.removeEventListener('change', close)
+    }
+  }, [])
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="shell flex h-15 items-center justify-between">
-        <a href="#top" className="py-2 text-lg font-bold tracking-tight">
-          {site.name}
-        </a>
-        <nav aria-label="주요 메뉴" className="-mr-3 flex items-center md:mr-0 md:gap-2">
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className="rounded-full px-3 py-2.5 text-[15px] font-medium text-muted transition-colors hover:bg-white hover:text-ink motion-reduce:transition-none"
-            >
-              {item.label}
+    <header
+      ref={header}
+      className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-lg"
+      onBlur={event => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={event => {
+        if (open && event.key === 'Escape') {
+          setOpen(false)
+          trigger.current.focus()
+        }
+      }}
+      onClick={event => {
+        if (event.target.closest('a')) setOpen(false)
+      }}
+    >
+      <div className="shell flex h-16 items-center justify-between md:h-19">
+        <Brand />
+        <button
+          type="button"
+          ref={trigger}
+          aria-controls="navigation"
+          aria-expanded={open}
+          aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+          onClick={() => setOpen(!open)}
+          className="-mr-2 grid size-12 place-items-center md:hidden"
+        >
+          <Icon name={open ? 'close' : 'menu'} className="size-6" />
+        </button>
+        <nav id="navigation" aria-label="주요 메뉴" className={`navigation ${open ? 'flex' : 'hidden'} md:flex`}>
+          {navItems.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+              className={id === 'contact' ? 'button button-primary' : 'nav-link'}>
+              {label}
+              {id === 'contact' && <Icon name="arrow" className="action-arrow size-4" />}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="button button-primary ml-3 hidden min-h-10 py-1.5 md:inline-flex"
-          >
-            문의하기
-          </a>
         </nav>
       </div>
     </header>
