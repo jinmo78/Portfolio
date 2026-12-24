@@ -231,7 +231,7 @@ export const inquiryTypes = [
         name: 'budget',
         type: 'select',
         label: '월 예산',
-        options: ['월 80~150만 원', '월 150~250만 원', '월 250만 원 이상', '협의 필요'],
+        options: ['월 80만 원 이하', '월 150만 원 이하', '월 250만 원 이하', '월 250만 원 초과', '협의 필요'],
       },
       {
         name: 'message',
