@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -6,22 +7,27 @@ import Hero from './components/Hero'
 import MobileActionBar from './components/MobileActionBar'
 import Services from './components/Services'
 import Work from './components/Work'
-import useCopyEmail from './hooks/useCopyEmail'
+import { site } from './data/portfolio'
+import useCopyText from './hooks/useCopyText'
 
 export default function App() {
-  const { copy, label, message } = useCopyEmail()
+  const { copy, label, message } = useCopyText(site.email, {
+    idle: '이메일 복사',
+    done: '이메일이 복사되었습니다',
+  })
+  const [inquiryType, setInquiryType] = useState('')
 
   return (
     <>
       <Header />
       <main>
-        <Hero />
+        <Hero onInquire={setInquiryType} />
         <Services />
         <Work />
         <About />
       </main>
       <div id="closing">
-        <Contact copyEmail={copy} copyLabel={label} />
+        <Contact type={inquiryType} onTypeChange={setInquiryType} copyEmail={copy} copyLabel={label} />
         <Footer />
       </div>
       <MobileActionBar copyEmail={copy} copyLabel={label} />

@@ -13,8 +13,11 @@ export const site = {
   email: 'ilovejs97@gmail.com',
   // 줄이 바뀌어도 되는 단위로 나눕니다.
   headline: ['AI 기능부터', '앱 출시, 서버까지', '한 사람이 맡습니다.'],
-  intro:
-    '22년 경력 개발자가 운영하는 1인 AI\u2060·\u2060프로덕트 스튜디오입니다. 상담한 사람이 직접 설계하고 개발합니다.',
+  // 문장마다 한 줄씩 표시합니다.
+  intro: [
+    '22년 경력 개발자가 운영하는 1인 AI\u2060·\u2060프로덕트 스튜디오입니다.',
+    '상담한 사람이 직접 설계하고 개발합니다.',
+  ],
   profileImage,
 }
 
@@ -200,10 +203,101 @@ export const about = {
 }
 
 export const contact = {
-  title: '만들고 싶은 것을 메일로 알려 주세요.',
-  description: '1인 AI\u2060·\u2060프로덕트 스튜디오 의뢰와 협업 문의를 받습니다. 정리되지 않은 아이디어도 괜찮습니다.',
-  checklist: ['만들거나 고치고 싶은 것', '원하는 시작 시기와 일정', '생각하는 예산 범위', '참고할 서비스나 자료'],
+  title: '지금 상황에 가까운 쪽을 골라 주세요.',
+  description: '고르신 상황에 필요한 것만 여쭤봅니다. 기획서가 없어도 괜찮습니다.',
+  reply: '검토 후 1영업일 이내에 직접 회신드립니다. 광고 연락은 하지 않습니다.',
 }
+
+// 첫 화면 버튼, 상황 카드, 문의 양식이 모두 이 목록을 씁니다.
+export const inquiryTypes = [
+  {
+    id: 'monthly',
+    cta: '운영·유지보수 월간 파트너 상담',
+    ctaStyle: 'primary',
+    title: '월간 관리',
+    summary: '운영 중인 서비스를 맡기고 싶을 때',
+    situations: [
+      '담당자가 없거나 퇴사해서 불안합니다.',
+      '소규모 수정과 장애 대응이 매달 생깁니다.',
+      '오래된 PHP·DB·서버를 꾸준히 챙겨야 합니다.',
+    ],
+    fields: [
+      {
+        name: 'environment',
+        type: 'checks',
+        label: '운영 중인 환경',
+        options: ['PHP·웹사이트', '모바일 앱', 'DB·리눅스 서버', 'AI 자동화·API 연동', '잘 모름'],
+      },
+      {
+        name: 'budget',
+        type: 'select',
+        label: '월 예산',
+        options: ['월 80~150만 원', '월 150~250만 원', '월 250만 원 이상', '협의 필요'],
+      },
+      {
+        name: 'message',
+        type: 'text',
+        label: '가장 급한 문제',
+        placeholder: '예: 가끔 사이트가 느려지는데 원인을 모르겠습니다.',
+      },
+    ],
+  },
+  {
+    id: 'project',
+    cta: '앱 출시·AI 자동화 프로젝트 견적',
+    ctaStyle: 'secondary',
+    title: '건별 프로젝트',
+    summary: '목표가 분명한 일을 끝내고 싶을 때',
+    situations: [
+      '이번 분기 안에 앱이나 자동화를 출시해야 합니다.',
+      'AI로 초안은 만들었는데 배포와 연동에서 막혔습니다.',
+      '엑셀 보고서와 수작업을 자동화하고 싶습니다.',
+    ],
+    fields: [
+      {
+        name: 'result',
+        type: 'checks',
+        label: '필요한 결과물',
+        options: ['웹·앱 출시', 'AI로 만든 초안 배포·수습', '이커머스·광고 데이터 자동화', 'RAG·OCR 사내 도구', '기타'],
+      },
+      {
+        name: 'deadline',
+        type: 'select',
+        label: '희망 완료 시기',
+        options: ['2~4주 이내 (급함)', '1~2개월 이내', '3개월 이내', '미정'],
+      },
+      {
+        name: 'budget',
+        type: 'select',
+        label: '예산',
+        options: ['150~400만 원', '400~1,000만 원', '1,000만 원 이상', '견적 후 결정'],
+      },
+      {
+        name: 'message',
+        type: 'text',
+        label: '프로젝트 설명',
+        placeholder: '만들고 싶은 것이나 참고할 서비스를 적어 주세요.',
+      },
+    ],
+  },
+  {
+    id: 'unsure',
+    cta: '아직 정해지지 않았습니다 (상황 진단)',
+    ctaStyle: 'text',
+    title: '아직 잘 모르겠음',
+    summary: '상황 진단으로 방향부터 함께 정합니다.',
+    situations: [],
+    fields: [
+      {
+        name: 'message',
+        type: 'text',
+        label: '지금 상황',
+        required: true,
+        placeholder: '한두 문장이면 충분합니다.',
+      },
+    ],
+  },
+]
 
 export const channels = [
   { type: '블로그', name: '엉클트루', href: 'https://uncletrue.tistory.com/' },

@@ -15,9 +15,10 @@ John.K 1인 AI·프로덕트 스튜디오 웹사이트의 구조, 디자인, 콘
 src/
 ├── data/portfolio.js          # 모든 문구와 프로젝트 데이터
 ├── entry-server.jsx          # 빌드할 때 본문을 HTML로 만드는 진입점
-├── hooks/useCopyEmail.js      # 이메일 복사
+├── hooks/useCopyText.js       # 이메일·문의 내용 복사
 ├── components/
 │   ├── Header, Hero, Services, Work, About, Contact, Footer
+│   ├── InquiryForm.jsx        # 상황 카드와 유형별 문의 양식 (메일 앱으로 전송)
 │   ├── FeaturedProject.jsx    # 대표 프로젝트 카드 (Bento Grid)
 │   ├── Archive.jsx            # 접힌 프로젝트 목록
 │   ├── ServiceVisual.jsx      # 서비스별 그림
