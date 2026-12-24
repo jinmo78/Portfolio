@@ -1,4 +1,4 @@
-import profileImage from '../assets/profile-anime.png'
+import profileImage from '../assets/profile-anime.webp'
 import certAiEngineering from '../assets/certificates/ai-engineering.jpg'
 import certPythonData from '../assets/certificates/python-data.jpg'
 
