@@ -1,8 +1,6 @@
 # Portfolio
 
-강진모 — Full-Stack Developer 포트폴리오 웹사이트
-
-React + Tailwind CSS 기반의 테크 감성 다크모드 포트폴리오입니다.
+John.K 1인 AI·프로덕트 스튜디오 웹사이트입니다.
 
 - **Live:** https://johnk.co.kr/
 - **문서:** [docs/PROJECT.md](docs/PROJECT.md)
@@ -34,18 +32,6 @@ DNS·HTTPS 상세는 [docs/PROJECT.md](docs/PROJECT.md) 배포 섹션을 참고�
 
 ## 콘텐츠 수정
 
-`src/data/portfolio.js`에서 프로필, 경력, 프로젝트, 기술 스택을 수정합니다.
+`src/data/portfolio.js`에서 문구, 서비스, 프로젝트, 경력을 수정합니다.
 
 자세한 구조·디자인 가이드·필드 설명은 [docs/PROJECT.md](docs/PROJECT.md)를 참고하세요.
-
-## 프로젝트 구조 (요약)
-
-```
-src/
-├── components/
-│   ├── layout/     Header, Footer
-│   ├── sections/   Intro, TechStack, Projects, Experience, Contact
-│   └── ui/         GlowBackground, TechBadge, ProjectCard, SectionHeading
-└── data/
-    └── portfolio.js   ← 모든 콘텐츠 데이터
-```
