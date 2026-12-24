@@ -14,6 +14,7 @@ John.K 1인 AI·프로덕트 스튜디오 웹사이트의 구조, 디자인, 콘
 ```
 src/
 ├── data/portfolio.js          # 모든 문구와 프로젝트 데이터
+├── entry-server.jsx          # 빌드할 때 본문을 HTML로 만드는 진입점
 ├── hooks/useCopyEmail.js      # 이메일 복사
 ├── components/
 │   ├── Header, Hero, Services, Work, About, Contact, Footer
@@ -64,7 +65,7 @@ src/
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # dist/ 프로덕션 빌드
+npm run build      # dist/ 프로덕션 빌드 (본문을 HTML에 포함)
 npm run preview    # 빌드 결과 미리보기
 ```
 
@@ -79,6 +80,12 @@ npm run preview    # 빌드 결과 미리보기
 1. 저장소가 **Public**이어야 함 (Free 플랜 기준)
 2. Settings → Pages → Source: **GitHub Actions**
 3. Settings → Pages → Custom domain: `johnk.co.kr`
+
+### 본문을 HTML에 넣기
+
+`npm run build`는 마지막에 `scripts/prerender.mjs`를 실행해 화면을 HTML로 만들어 `dist/index.html`에 넣습니다. 검색엔진과 JavaScript를 실행하지 않는 도구도 본문을 읽을 수 있습니다.
+
+컴포넌트가 처음 그려질 때 `window`, 현재 시각, 임의의 값을 쓰면 빌드가 실패하거나 화면이 어긋납니다. 이런 값은 `useEffect`나 이벤트 안에서 사용합니다.
 
 ### Vite base 경로
 
