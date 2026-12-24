@@ -71,7 +71,7 @@ portfolio/
 
 | 용도 | Tailwind 클래스 |
 |------|-----------------|
-| 베이스 배경 | `#0B0F19` (`--color-base`) |
+| 베이스 배경 | `#0B0F19` (`--color-page`) |
 | 카드 배경 | `bg-slate-900` |
 | 테두리 | `border-slate-800` |
 | 본문 텍스트 | `text-slate-400` |
