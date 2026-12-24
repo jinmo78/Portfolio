@@ -8,9 +8,7 @@ export default function Footer() {
     <footer className="on-dark bg-ink py-12 text-[15px] text-[#b9b9b4]">
       <div className="shell">
         <div className="grid gap-8 sm:grid-cols-[1fr_auto_auto] sm:gap-16">
-          <p>
-            © {new Date().getFullYear()} {site.name}
-          </p>
+          <p>© {site.name}</p>
           {groups.map((group) => (
             <div key={group}>
               <h2 className="font-semibold tracking-normal text-white">{group}</h2>
