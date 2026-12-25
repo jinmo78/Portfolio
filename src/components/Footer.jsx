@@ -1,4 +1,4 @@
-import { site } from '../data/portfolio'
+import { appCatalog, site } from '../data/portfolio'
 import ExternalLink from './ExternalLink'
 import { Brand } from './Header'
 import Icon from './Icon'
@@ -26,11 +26,17 @@ export default function Footer({ copyEmail, copyLabel }) {
               <Icon name="copy" className="size-4" />
             </button>
           </div>
-          <ExternalLink href="https://truelab-dev.tistory.com/" className="footer-blog">
-            <span lang="en">Blog</span>
-            엉클트루
-            <Icon name="external" className="size-4" />
-          </ExternalLink>
+          <nav className="footer-links" aria-label="앱 소개 및 블로그">
+            <ExternalLink href={appCatalog}>
+              앱 소개
+              <Icon name="external" className="size-4" />
+            </ExternalLink>
+            <ExternalLink href="https://truelab-dev.tistory.com/" className="footer-blog">
+              <span lang="en">Blog</span>
+              엉클트루
+              <Icon name="external" className="size-4" />
+            </ExternalLink>
+          </nav>
           <p className="footer-credit">© {site.name}</p>
         </div>
       </div>

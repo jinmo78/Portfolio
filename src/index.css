@@ -581,7 +581,7 @@
 .site-footer .brand::before { background: var(--mint); width: .97em; }
 .site-footer .footer-email,
 .site-footer .footer-email a,
-.site-footer .footer-blog {
+.site-footer .footer-links a {
   display: inline-flex;
   align-items: center;
   justify-self: start;
@@ -600,6 +600,11 @@
   color: var(--mint);
 }
 
+.site-footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 2.5vw, 2rem);
+}
 .site-footer .footer-blog span:first-child {
   color: var(--quiet);
   font-size: .6875rem;
@@ -613,7 +618,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .site-footer :is(a, button, svg) { transition: color 200ms, background-color 200ms, transform 200ms; }
-  .site-footer :is(.footer-blog, .footer-cta):is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+  .site-footer :is(.footer-links a, .footer-cta):is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
 }
 
 @media (width < 64rem) {
@@ -629,7 +634,7 @@
   .site-footer .footer-inquiry p { font-size: clamp(.9375rem, 4vw, 1rem); }
   .site-footer .footer-cta { width: 100%; justify-content: space-between; }
   .site-footer .footer-info { gap: .25rem .5rem; padding-top: 1.25rem; }
-  .site-footer .brand, .site-footer .footer-email { grid-column: 1 / -1; }
+  .site-footer .brand, .site-footer .footer-email, .site-footer .footer-links { grid-column: 1 / -1; }
   .site-footer .footer-email { justify-self: start; }
-  .site-footer .footer-credit { margin-right: 3.5rem; }
+  .site-footer .footer-credit { justify-self: start; }
 }
