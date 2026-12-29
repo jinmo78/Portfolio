@@ -96,13 +96,13 @@ src/
 
 ## 로컬 개발
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm test           # 문의 항목과 글투 규칙 검사
-npm run build      # dist/ 프로덕션 빌드 (본문을 HTML에 포함)
-npm run preview    # 빌드 결과 미리보기
-```
+| 명령어 | 하는 일 |
+|---|---|
+| `npm install` | 패키지 설치 |
+| `npm run dev` | 개발 서버 (http://localhost:5173) |
+| `npm test` | 문의 항목, 글투 규칙, 작업실 검사 |
+| `npm run build` | `dist/` 프로덕션 빌드 (본문을 HTML에 포함) |
+| `npm run preview` | 빌드 결과 미리보기 |
 
 ---
 

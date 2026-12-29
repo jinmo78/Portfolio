@@ -6,25 +6,53 @@
 
 ## 1. 수정하고 배포하는 순서
 
-```bash
-npm install          # 처음 한 번, 또는 package.json이 바뀌었을 때
-npm run dev          # http://localhost:5173 에서 확인
+처음 한 번, 또는 `package.json`이 바뀌었을 때 설치합니다.
 
-npm test             # 문의 항목, 글투 규칙, 작업실 검사
+```bash
+npm install
+```
+
+개발 서버를 켜고 http://localhost:5173 에서 확인하며 고칩니다. 끄려면 `Ctrl+C`를 누릅니다.
+
+```bash
+npm run dev
+```
+
+다 고치면 테스트(문의 항목, 글투 규칙, 작업실), 코드 검사, 빌드를 차례로 실행합니다.
+
+```bash
+npm test
 npm run lint
-npm run build        # 배포할 파일 만들기
+npm run build
 ```
 
 세 가지 검사를 모두 통과하면 커밋합니다. **`main`에 push하면 johnk.co.kr에 자동으로 배포됩니다.** 배포 결과는 [GitHub Actions](https://github.com/jinmo78/Portfolio/actions)에서 봅니다.
 
-배포한 뒤 문제가 생기면 해당 커밋을 되돌려 다시 push합니다.
+배포한 뒤 문제가 생기면 해당 커밋을 되돌려 다시 push합니다. 먼저 커밋 번호를 찾습니다.
 
 ```bash
 git log --oneline -5
-git revert 커밋번호              # 일반 커밋
-git revert -m 1 병합커밋번호      # "Merge branch ..." 커밋
+```
+
+일반 커밋은 이렇게 되돌립니다.
+
+```bash
+git revert 커밋번호
+```
+
+제목이 `Merge branch ...`인 병합 커밋은 `-m 1`을 붙입니다.
+
+```bash
+git revert -m 1 병합커밋번호
+```
+
+되돌린 내용을 배포합니다.
+
+```bash
 git push origin main
 ```
+
+> 명령어 뒤에 `#`으로 설명을 붙이지 않습니다. Mac 터미널(zsh)은 붙여넣은 `#` 뒤의 글자도 명령으로 읽어 오류가 납니다.
 
 ## 2. 무엇을 고치려면 어떤 파일을 보나
 
@@ -132,17 +160,24 @@ options: ['login', 'payment', 'mapSearch', ...],   // 추가
 
 ### 백업과 복원
 
-`workspace.local.json`은 Git에 올라가지 않습니다. 지우면 되살릴 수 없으므로 고칠 때마다 백업합니다.
+`workspace.local.json`은 Git에 올라가지 않습니다. 지우면 되살릴 수 없으므로 고칠 때마다 백업합니다. 아래 명령은 프로젝트 폴더에서 실행합니다.
+
+백업: 오늘 날짜를 붙여 문서 폴더에 저장합니다.
 
 ```bash
-# 백업: 날짜를 붙여 문서 폴더에 저장
 mkdir -p ~/Documents/johnk-backup
 cp workspace.local.json ~/Documents/johnk-backup/workspace-$(date +%Y-%m-%d).json
+```
 
-# 복원: 날짜를 바꿔서 실행
+복원: 날짜를 백업한 날로 바꿔서 실행합니다. 지금 파일을 덮어씁니다.
+
+```bash
 cp ~/Documents/johnk-backup/workspace-2026-12-29.json workspace.local.json
+```
 
-# 파일 형식이 맞는지 확인
+파일 형식이 맞는지 확인합니다. `정상`이 나오면 됩니다.
+
+```bash
 node -e "JSON.parse(require('fs').readFileSync('workspace.local.json','utf8')); console.log('정상')"
 ```
 
