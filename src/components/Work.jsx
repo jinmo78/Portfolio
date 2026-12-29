@@ -2,6 +2,7 @@ import { appCatalog, featured } from '../data/portfolio'
 import Archive from './Archive'
 import ExternalLink from './ExternalLink'
 import FeaturedProject from './FeaturedProject'
+import GameShowcase from './GameShowcase'
 import Icon from './Icon'
 
 export default function Work() {
@@ -16,9 +17,15 @@ export default function Work() {
             <Icon name="external" className="size-4" />
           </ExternalLink>
         </div>
-        <div className="mt-8 grid gap-6">
+        <nav aria-label="작업 종류" className="mt-5 flex flex-wrap gap-2">
+          {[['#work-apps', '앱·서비스'], ['#work-games', '웹게임'], ['#work-archive', '다른 작업']].map(([href, label]) => (
+            <a key={href} href={href} className="button button-secondary min-h-11 px-4 py-2">{label}</a>
+          ))}
+        </nav>
+        <div id="work-apps" className="mt-6 grid gap-6">
           {featured.map(project => <FeaturedProject key={project.id} project={project} />)}
         </div>
+        <GameShowcase />
         <Archive />
       </div>
     </section>

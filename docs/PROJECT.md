@@ -13,13 +13,19 @@ JOHN.K 웹사이트의 구조, 디자인, 콘텐츠 관리 방법입니다.
 
 ```
 src/
-├── data/portfolio.js          # 모든 문구와 프로젝트 데이터
+├── data/portfolio.js          # 문구와 프로젝트 데이터
+├── data/inquiry.js            # 문의 카테고리와 선택 항목
+├── features/inquiry/          # 문의 양식 (메일 앱으로 전송)
+├── features/slop/             # AI 글투 검사기의 규칙, 점수, 고치기, 화면
+├── features/workspace/        # 개인 작업실 화면 (개발 서버 전용)
+├── App.jsx, SlopCheckPage.jsx # 페이지별 화면
 ├── entry-server.jsx          # 빌드할 때 본문을 HTML로 만드는 진입점
 ├── hooks/useCopyText.js       # 이메일·문의 내용 복사
 ├── components/
 │   ├── Header, Hero, Services, Work, Contact, Footer
-│   ├── InquiryForm.jsx        # 상황 카드와 유형별 문의 양식 (메일 앱으로 전송)
 │   ├── FeaturedProject.jsx    # 대표 프로젝트 카드 (Bento Grid)
+│   ├── GameShowcase.jsx       # 사이트 안에서 실행하는 웹게임
+│   ├── Dialog.jsx             # 게임과 앱 화면을 띄우는 창
 │   ├── Archive.jsx            # 접힌 프로젝트 목록
 │   ├── ServiceVisual.jsx      # 서비스별 그림
 │   ├── MediaSlot.jsx          # 화면 이미지 자리
@@ -52,6 +58,31 @@ src/
 - **나머지 프로젝트** `archive`: `href`가 없으면 링크 없이 표시됩니다.
 - **서비스** `services`: 그림은 `ServiceVisual.jsx`에서 `id`로 연결합니다.
 
+### 문의 항목 바꾸기
+
+카테고리와 선택 항목은 `src/data/inquiry.js`에서 수정합니다. 금액과 기간은 사이트에 싣지 않고 '추후 협의'로만 안내합니다. 저장소가 공개되어 있으므로 코드에도 적지 않습니다.
+
+### 페이지 추가하기
+
+페이지마다 HTML 파일이 하나씩 있습니다(예: `tools/slop-check/index.html`). 새 페이지는 `vite.config.js`의 `input`과 `src/entry-server.jsx`의 `pages`에 넣어야 배포됩니다. `public/sitemap.xml`에도 주소를 추가합니다.
+
+### AI 글투 검사기
+
+규칙은 `post_draft_v2`의 `automation/studio.py`와 `automation/prompts/style_korean.md`에서 가져왔습니다. 두 저장소는 연결되어 있지 않으므로 그쪽 규칙을 바꾸면 `src/features/slop/rules.js`도 직접 고칩니다. 입력한 글은 브라우저 안에서만 처리합니다.
+
+### 웹게임
+
+`src/data/portfolio.js`의 `games`에서 수정합니다. 게임은 방문자가 '바로 해 보기'를 눌렀을 때만 불러옵니다. 다른 사이트에 넣는 것을 막는 헤더(`X-Frame-Options`, `frame-ancestors`)가 있는 주소는 실행되지 않습니다. 시작 화면 이미지는 960×600 WebP입니다.
+
+### 개인 작업실
+
+`npm run dev`를 켜고 http://localhost:5173/workspace/ 를 엽니다. 블로그 두 곳, 밤의 여백, 사람의 편지의 현황을 읽어 보여 주고, 명령어와 프롬프트를 복사할 수 있습니다.
+
+- 개발 서버에서만 열리고 배포 결과에는 들어가지 않습니다. 이 컴퓨터에서 연 요청만 받습니다.
+- 현황 파일을 읽기만 합니다. 명령은 복사해서 터미널에서 직접 실행합니다.
+- 경로, 명령어, 프롬프트는 `workspace.local.json`에 있습니다. 저장소가 공개되어 있어 Git에 올리지 않으므로 따로 백업합니다. 새 컴퓨터에서는 `workspace/config.example.json`을 복사해 만듭니다.
+- 현황 파일의 형식이 바뀌면 `workspace/readers.js`를 고칩니다.
+
 경력과 연차는 사이트에 싣지 않습니다. 언어나 DB 이름도 서비스 설명에 쓰지 않습니다. 저가 제작과 겨루지 않도록 유지보수를 맨 앞에 두고, 신규 개발은 그 아래에 둡니다.
 
 ### 화면 이미지 넣기
@@ -68,6 +99,7 @@ src/
 ```bash
 npm install
 npm run dev        # http://localhost:5173
+npm test           # 문의 항목과 글투 규칙 검사
 npm run build      # dist/ 프로덕션 빌드 (본문을 HTML에 포함)
 npm run preview    # 빌드 결과 미리보기
 ```

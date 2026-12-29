@@ -3,7 +3,7 @@ import ExternalLink from './ExternalLink'
 import { Brand } from './Header'
 import Icon from './Icon'
 
-export default function Footer({ copyEmail, copyLabel }) {
+export default function Footer({ home = '', copyEmail, copyLabel }) {
   return (
     <footer className="site-footer">
       <div className="shell">
@@ -12,14 +12,14 @@ export default function Footer({ copyEmail, copyLabel }) {
             <h2>함께 만들고 싶은 <span>프로젝트가 있으신가요?</span></h2>
             <p>웹 · 앱 · AI 개발 프로젝트에 대해 이야기 나눠보세요.</p>
           </div>
-          <a href="#contact" className="button footer-cta">
+          <a href={`${home}#contact`} className="button footer-cta">
             프로젝트 문의하기
             <Icon name="external" className="size-5" />
           </a>
         </div>
 
         <div className="footer-info">
-          <Brand />
+          <Brand home={home} />
           <div className="footer-email">
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <button type="button" aria-label={copyLabel} title={copyLabel} onClick={copyEmail}>

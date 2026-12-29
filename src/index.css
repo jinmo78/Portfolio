@@ -330,7 +330,6 @@
   font-weight: 550;
 }
 
-#contact label:has(>input[type=radio]) { min-height: 7rem; }
 #contact :is(input:not([type=radio],[type=checkbox]),select,textarea):focus-visible {
   border-color: var(--color-accent);
   outline: 3px solid #21674730;
@@ -348,9 +347,6 @@
   }
   #contact form { grid-area: 1 / 2 / 5; margin-top: 0; }
   #contact .shell > div { align-self: start; flex-direction: column; align-items: start; }
-  #contact form > fieldset > div { grid-template-columns: 1fr; }
-  #contact label:has(>input[type=radio]) { min-height: auto; padding: 1.45rem; }
-  #contact label:has(>input[type=radio]) > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; }
 }
 
 @media (width < 64rem) {
@@ -508,6 +504,26 @@
   button[aria-controls="additional-projects"] {
     display: none;
   }
+}
+
+.site-dialog {
+  margin: auto;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: white;
+  color: var(--color-ink);
+}
+.site-dialog::backdrop { background: rgb(10 20 16 / 72%); }
+html:has(.site-dialog[open]) { overflow: hidden; }
+.game-dialog { width: min(96vw, 80rem); height: min(94dvh, 54rem); }
+.shot-dialog { width: min(92vw, 30rem); height: min(92dvh, 56rem); }
+.shot-button { border-radius: 12% / 6%; }
+
+@media (width < 48rem) {
+  .game-dialog { width: 100vw; height: 100dvh; border-radius: 0; }
 }
 
 @keyframes toast-enter {

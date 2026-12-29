@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import stack from '../assets/stack.webp'
 import MediaSlot from './MediaSlot'
-import { featured, inquiryTypes, site } from '../data/portfolio'
+import { featured, inquiryActions, site } from '../data/portfolio'
 import Icon from './Icon'
 
 const ctaClass = { primary: 'button-primary', secondary: 'button-secondary', text: 'button-text' }
@@ -61,11 +61,11 @@ export default function Hero({ onInquire }) {
             ))}
           </p>
           <nav aria-label="문의 유형 바로가기" className="hero-actions">
-            {inquiryTypes.map(({ id, cta, ctaStyle }) => (
-              <a key={id} href="#contact" onClick={() => onInquire(id)} className={`button ${ctaClass[ctaStyle]}`}>
-                {id === 'unsure' && <Icon name="help" className="size-4" />}
-                {cta}
-                {id !== 'unsure' && <Icon name="arrow" className="action-arrow size-4" />}
+            {inquiryActions.map(({ label, style, category }) => (
+              <a key={label} href="#contact" onClick={() => onInquire({ category, kind: '' })} className={`button ${ctaClass[style]}`}>
+                {style === 'text' && <Icon name="help" className="size-4" />}
+                {label}
+                {style !== 'text' && <Icon name="arrow" className="action-arrow size-4" />}
               </a>
             ))}
           </nav>

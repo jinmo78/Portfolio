@@ -1,0 +1,20 @@
+{
+  "root": "/Users/이름/프로젝트들이-있는-폴더",
+  "projects": [
+    {
+      "name": "블로그 자동화",
+      "dir": "post_draft",
+      "reader": "postDraft",
+      "schedule": "월·수·금 10:30",
+      "links": [{ "label": "블로그", "url": "https://example.com/" }],
+      "commands": [
+        { "label": "오늘 상태 보기", "run": "python3 automation/pipeline.py status" },
+        { "label": "한 편 만들기", "run": "python3 automation/pipeline.py all", "warn": "Git push까지 실행합니다." }
+      ],
+      "prompts": [
+        { "label": "직접 적은 프롬프트", "text": "프롬프트 내용" },
+        { "label": "파일에서 읽는 프롬프트", "file": "prompt.md" }
+      ]
+    }
+  ]
+}

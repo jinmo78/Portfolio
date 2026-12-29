@@ -8,6 +8,10 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+
+# 개인 작업실 설정 (로컬 경로, 명령어, 프롬프트)
+workspace.local.json
+
 dist
 dist-ssr
 *.local
