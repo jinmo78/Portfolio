@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Contact from './components/Contact'
+import CopyToast from './components/CopyToast'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -14,7 +15,7 @@ export default function App() {
     idle: '이메일 복사',
     done: '이메일이 복사되었습니다',
   })
-  const [inquiryType, setInquiryType] = useState('')
+  const [selection, setSelection] = useState({ category: '', kind: '' })
 
   // 개발 서버에서는 브라우저가 처음 해시를 찾을 때 본문이 아직 비어 있습니다.
   useEffect(() => {
@@ -42,20 +43,14 @@ export default function App() {
       <a className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:bg-white focus:p-3" href="#top">본문으로 이동</a>
       <Header />
       <main>
-        <Hero onInquire={setInquiryType} />
-        <Services onInquire={setInquiryType} />
+        <Hero onInquire={setSelection} />
+        <Services onInquire={setSelection} />
         <Work />
-        <Contact type={inquiryType} onTypeChange={setInquiryType} copyEmail={copy} copyLabel={label} />
+        <Contact selection={selection} onSelect={setSelection} copyEmail={copy} copyLabel={label} />
       </main>
       <Footer copyEmail={copy} copyLabel={label} />
       <MobileActionBar copyEmail={copy} copyLabel={label} />
-      <div role="status" aria-atomic="true" className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--mobile-bar-space)+0.75rem)] z-50 flex justify-center md:bottom-6">
-        {message && (
-          <p className="copy-toast rounded-full border border-white/15 bg-ink px-4 py-2.5 text-center text-sm font-semibold text-white shadow-lg">
-            {message}
-          </p>
-        )}
-      </div>
+      <CopyToast message={message} />
     </>
   )
 }

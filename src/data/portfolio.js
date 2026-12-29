@@ -20,6 +20,7 @@ export const site = {
 export const navItems = [
   { id: 'services', label: '서비스' },
   { id: 'work', label: '작업' },
+  { href: '/tools/slop-check/', label: '무료 AI 도구' },
   { id: 'contact', label: '문의하기' },
 ]
 
@@ -31,7 +32,7 @@ export const services = [
     title: '유지보수·운영',
     description: '다른 곳에서 만든 서비스도 맡습니다. 코드와 서버를 넘겨받아 수정 요청과 장애를 처리하고, 느린 부분을 고칩니다.',
     scope: ['담당자가 떠난 서비스 인수', '기능 수정과 장애 대응', 'DB·서버 속도 개선', '서버 관리와 이전', '오래된 시스템 개편', 'AI로 만든 서비스의 배포·오류 해결'],
-    inquiry: 'monthly',
+    inquiry: { category: 'maintenance', kind: '' },
     action: '유지보수 상담',
   },
   {
@@ -40,7 +41,7 @@ export const services = [
     title: '웹·업무 시스템 개발',
     description: '회원, 주문, 재고, 정산처럼 회사 업무에 맞춘 시스템을 만듭니다. 데이터베이스와 서버까지 함께 구축합니다.',
     scope: ['관리자·업무 시스템', '쇼핑몰·예약·회원 서비스', '재고·주문·거래처 관리', 'DB 설계와 외부 API 연동'],
-    inquiry: 'project',
+    inquiry: { category: 'web', kind: 'system' },
     action: '시스템 개발 견적',
   },
   {
@@ -49,7 +50,7 @@ export const services = [
     title: '모바일 앱 개발',
     description: 'iOS와 Android 앱을 한 번에 개발합니다. 화면 설계부터 앱스토어 등록까지 해 드립니다.',
     scope: ['iOS·Android 앱', '로그인·알림·결제 연동', '앱 서버와 관리자 화면', '스토어 등록과 심사 대응'],
-    inquiry: 'project',
+    inquiry: { category: 'app', kind: '' },
     action: '앱 개발 견적',
     shots: [
       { src: insquareLogin, alt: 'INSQUARE의 소셜 로그인 화면' },
@@ -62,7 +63,7 @@ export const services = [
     title: 'AI 개발·업무 자동화',
     description: '사내 문서를 찾아 답하는 AI, 영수증을 읽어 입력하는 자동화처럼 반복 업무를 줄이는 기능을 만듭니다. 지금 쓰시는 시스템에도 붙일 수 있습니다.',
     scope: ['AI 챗봇·에이전트', '사내 문서 검색(RAG)', '문서·영수증 인식(OCR)', '엑셀·보고서 자동화'],
-    inquiry: 'project',
+    inquiry: { category: 'ai', kind: '' },
     action: 'AI 개발 견적',
   },
   {
@@ -71,7 +72,7 @@ export const services = [
     title: '홈페이지 제작',
     description: '회사 소개, 매장 안내, 행사 페이지를 만듭니다. 디자인부터 도메인 연결까지 해 드립니다.',
     scope: ['회사·매장 홈페이지', '랜딩·이벤트 페이지', '기존 홈페이지 리뉴얼', '도메인·호스팅 연결'],
-    inquiry: 'project',
+    inquiry: { category: 'web', kind: 'homepage' },
     action: '홈페이지 견적',
   },
 ]
@@ -159,6 +160,7 @@ export const archive = [
   {
     group: 'AI·자동화',
     items: [
+      { title: 'AI 글투 검사기', summary: 'AI가 쓴 듯한 한국어 표현을 찾아 고치는 무료 도구', href: '/tools/slop-check/' },
       { title: '이슈 블로그 자동화', summary: '이슈 선정부터 초안, 삽화, 검수까지 처리하는 블로그 제작 도구', href: 'https://uncletrue.tistory.com/' },
       { title: '기술 블로그 스튜디오', summary: '여러 AI 에이전트가 역할을 나눠 기술 글을 만드는 도구', href: 'https://truelab-dev.tistory.com/' },
       { title: '밤의 여백', summary: '고전을 소재로 한 쇼츠와 롱폼 영상 제작 자동화', href: 'https://www.youtube.com/@nightmargin_kr' },
@@ -194,95 +196,11 @@ export const contact = {
   description: '해당하는 항목을 고르고 간단히 적어 주세요. 기획서는 없어도 됩니다.',
 }
 
-// 첫 화면 버튼, 상황 카드, 문의 양식이 모두 이 목록을 씁니다.
-export const inquiryTypes = [
-  {
-    id: 'monthly',
-    cta: '유지보수 상담',
-    ctaStyle: 'primary',
-    title: '유지보수·운영',
-    summary: '운영 중인 서비스를 맡기고 싶을 때',
-    situations: [
-      '담당자가 없거나 퇴사해서 불안해요.',
-      '자잘한 수정이나 장애가 매달 생겨요.',
-      '오래된 시스템을 관리해 줄 사람이 필요해요.',
-    ],
-    fields: [
-      {
-        name: 'environment',
-        type: 'checks',
-        label: '운영 중인 환경',
-        options: ['홈페이지', '웹·업무 시스템', '모바일 앱', '서버·데이터베이스', 'AI·업무 자동화', '잘 모름'],
-      },
-      {
-        name: 'budget',
-        type: 'select',
-        label: '월 예산',
-        options: ['월 80만 원 이하', '월 150만 원 이하', '월 250만 원 이하', '월 250만 원 초과', '협의 필요'],
-      },
-      {
-        name: 'message',
-        type: 'text',
-        label: '가장 급한 문제',
-        placeholder: '예: 가끔 사이트가 느려지는데 원인을 모르겠습니다.',
-      },
-    ],
-  },
-  {
-    id: 'project',
-    cta: '프로젝트 의뢰하기',
-    ctaStyle: 'secondary',
-    title: '프로젝트 의뢰',
-    summary: '홈페이지, 앱, 시스템, AI를 새로 만들 때',
-    situations: [
-      '회사 홈페이지를 새로 만들고 싶어요.',
-      'AI로 초안은 만들었는데 배포랑 연동에서 막혔어요.',
-      '엑셀 보고서랑 수작업을 자동화하고 싶어요.',
-    ],
-    fields: [
-      {
-        name: 'result',
-        type: 'checks',
-        label: '필요한 결과물',
-        options: ['홈페이지', '웹·업무 시스템', '모바일 앱', 'AI·업무 자동화', '기타'],
-      },
-      {
-        name: 'deadline',
-        type: 'select',
-        label: '희망 완료 시기',
-        options: ['2~4주 이내 (급함)', '1~2개월 이내', '3개월 이내', '미정'],
-      },
-      {
-        name: 'budget',
-        type: 'select',
-        label: '예산',
-        options: ['150만 원 이하', '150~400만 원', '400~1,000만 원', '1,000만 원 이상', '견적 후 결정'],
-      },
-      {
-        name: 'message',
-        type: 'text',
-        label: '프로젝트 설명',
-        placeholder: '만들고 싶은 것이나 참고할 서비스를 적어 주세요.',
-      },
-    ],
-  },
-  {
-    id: 'unsure',
-    cta: '먼저 상담만 받아 보기',
-    ctaStyle: 'text',
-    title: '아직 잘 모르겠어요',
-    summary: '상황을 알려 주시면 어떻게 진행하면 좋을지 말씀드리겠습니다.',
-    situations: [],
-    fields: [
-      {
-        name: 'message',
-        type: 'text',
-        label: '지금 상황',
-        required: true,
-        placeholder: '한두 줄만 적으셔도 됩니다.',
-      },
-    ],
-  },
+// 첫 화면 버튼입니다. category는 data/inquiry.js의 카테고리 id이고, 비워 두면 방문자가 직접 고릅니다.
+export const inquiryActions = [
+  { label: '유지보수 상담', style: 'primary', category: 'maintenance' },
+  { label: '프로젝트 의뢰하기', style: 'secondary', category: '' },
+  { label: '먼저 상담만 받아 보기', style: 'text', category: 'unsure' },
 ]
 
 export const channels = [
