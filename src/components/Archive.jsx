@@ -40,7 +40,7 @@ export default function Archive() {
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <section className="mt-14">
+    <section id="work-archive" className="mt-14">
       <div className="grid gap-3 md:flex md:items-center md:justify-between">
         <h3 className="text-2xl font-bold">다른 작업 {total}개</h3>
         <button

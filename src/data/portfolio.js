@@ -4,6 +4,9 @@ import scrapFolders from '../assets/shots/scrap-folders.webp'
 import scrapOcr from '../assets/shots/scrap-ocr.webp'
 import insquareLogin from '../assets/shots/insquare-login.webp'
 import insquareRoom from '../assets/shots/insquare-room.webp'
+import statEleven from '../assets/shots/game-stat-eleven.webp'
+import marbleRunner from '../assets/shots/game-marble-runner.webp'
+import threeKingdoms from '../assets/shots/game-three-kingdoms.webp'
 
 export const appCatalog = 'https://my-app-policies-blond.vercel.app/ko'
 const appPage = `${appCatalog}/apps`
@@ -156,6 +159,13 @@ export const featured = [
   },
 ]
 
+// 사이트 안에서 바로 실행하는 게임입니다. 다른 사이트에 넣을 수 있는 주소만 적습니다.
+export const games = [
+  { id: 'three-kingdoms', title: '삼국지: 무장편성록', summary: '장수로 부대를 짜는 덱빌딩 전략 게임', shot: threeKingdoms, href: 'https://jinmo78.github.io/ThreeKingdoms/' },
+  { id: 'stat-eleven', title: 'Stat Eleven', summary: '경기를 1분 단위로 계산하는 축구 매니지먼트', shot: statEleven, href: 'https://jinmo78.github.io/StatEleven/' },
+  { id: 'marble-runner', title: 'Marble Runner 3D', summary: '기울기로 조종하는 3D 볼 롤러 게임', shot: marbleRunner, href: 'https://jinmo78.github.io/marble-runner-3d/' },
+]
+
 export const archive = [
   {
     group: 'AI·자동화',
@@ -182,9 +192,6 @@ export const archive = [
   {
     group: '게임',
     items: [
-      { title: '삼국지: 무장편성록', summary: '장수로 부대를 짜는 덱빌딩 전략 웹게임', href: 'https://jinmo78.github.io/ThreeKingdoms/' },
-      { title: 'Marble Runner 3D', summary: '기울기로 조종하는 3D 볼 롤러 웹게임', href: 'https://jinmo78.github.io/marble-runner-3d/' },
-      { title: 'Stat Eleven', summary: '경기를 1분 단위로 계산하는 축구 매니지먼트', href: 'https://jinmo78.github.io/StatEleven/' },
       { title: '우리말 달인', summary: '맞춤법과 어휘로 겨루는 실시간 퀴즈 게임', detail: `${appPage}/woorimal-dalin` },
       { title: '1941 Galaxy', summary: '한 손으로 즐기는 종스크롤 슈팅 게임', detail: `${appPage}/shooter-1941` },
     ],
