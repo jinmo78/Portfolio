@@ -111,6 +111,12 @@ async function music(dir) {
   }
 }
 
+// reader를 적지 않은 프로젝트는 Git 현황, 명령어, 프롬프트만 보여 줍니다.
+const basic = async dir => {
+  await readdir(dir)
+  return { facts: [], items: [], attention: [] }
+}
+
 const readers = {
   postDraft: dir => blog(dir, { fileKey: 'draft' }),
   blogStudio: async dir => {
@@ -151,8 +157,9 @@ async function readProject(root, project) {
     }))),
   }
   try {
-    if (!readers[project.reader]) throw new Error(`알 수 없는 reader입니다: ${project.reader}`)
-    const [state, repository] = await Promise.all([readers[project.reader](dir), git(dir)])
+    const read = project.reader ? readers[project.reader] : basic
+    if (!read) throw new Error(`알 수 없는 reader입니다: ${project.reader}`)
+    const [state, repository] = await Promise.all([read(dir), git(dir)])
     const items = state.items.map(item => ({ ...item, file: item.file && join(dir, item.file) }))
     return { ...base, ...state, items, git: repository }
   } catch (error) {

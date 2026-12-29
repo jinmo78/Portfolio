@@ -4,6 +4,7 @@
 
 - **Live:** https://johnk.co.kr/
 - **문서:** [docs/PROJECT.md](docs/PROJECT.md)
+- **유지보수 가이드:** [docs/STUDIO_GUIDE.md](docs/STUDIO_GUIDE.md)
 - **변경 이력:** [CHANGELOG.md](CHANGELOG.md)
 
 ## 로컬 실행

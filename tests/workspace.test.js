@@ -52,6 +52,15 @@ test('명령어에는 폴더 이동을 붙이고, 읽지 못한 프로젝트는 
   assert.match(card.error, /ENOENT/)
 })
 
+test('reader가 없는 프로젝트도 추가할 수 있고, 없는 폴더와 잘못된 reader는 오류로 표시한다', async t => {
+  const root = await project(t, { 'app/README.md': '설명' })
+  const card = await read(root, { dir: 'app', commands: [{ label: '실행', run: 'npm run dev' }] })
+  assert.equal(card.error, undefined)
+  assert.equal(card.commands.length, 1)
+  assert.match((await read(root, { dir: '없음' })).error, /ENOENT/)
+  assert.match((await read(root, { dir: 'app', reader: '오타' })).error, /알 수 없는 reader/)
+})
+
 test('이 컴퓨터에서 연 화면의 요청만 받는다', () => {
   const request = (remoteAddress, host, site) => ({ socket: { remoteAddress }, headers: { host, 'sec-fetch-site': site } })
   assert.ok(isLocal(request('127.0.0.1', 'localhost:5173', 'same-origin')))
